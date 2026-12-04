@@ -56,7 +56,6 @@ pciutils
 usbutils
 xdg-utils
 xdg-user-dirs
-policykit-1
 gnome-keyring
 
 # Installer
@@ -65,8 +64,6 @@ calamares-settings-debian
 fonts-noto
 papirus-icon-theme
 adwaita-icon-theme
-materia-gtk-theme
 
 # Windows-like look
-gtk2-engines-murrine
-gtk-murrine-engine
+
