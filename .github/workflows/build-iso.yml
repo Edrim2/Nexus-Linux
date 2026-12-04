@@ -1,11 +1,17 @@
-
 name: Nexus Linux ISO Builder
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'config/**'
+      - 'scripts/**'
   workflow_dispatch:
+  release:
+    types: [created]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -25,12 +31,10 @@ jobs:
             debian:trixie \
             bash -euc '
               apt-get update
-
               mapfile -t packages < <(
                 grep -Ev "^[[:space:]]*(#|$)" \
                   config/package-lists/nexus-lite.list.chroot
               )
-
               apt-get install --simulate \
                 --no-install-recommends \
                 "${packages[@]}"
@@ -44,7 +48,6 @@ jobs:
             debian:trixie \
             bash -euc '
               apt-get update
-
               apt-get install -y --no-install-recommends \
                 live-build \
                 debootstrap \
@@ -52,10 +55,8 @@ jobs:
                 squashfs-tools \
                 debian-archive-keyring \
                 ca-certificates
-
               test -s /usr/share/keyrings/debian-archive-keyring.gpg
               bash -n scripts/build.sh
-
               DEBIAN_SUITE=trixie bash scripts/build.sh
             '
 
@@ -65,4 +66,23 @@ jobs:
           name: Nexus-Linux-Lite-ISO
           path: "*.iso"
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
+
+      - name: Create GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "*.iso"
+          generate_release_notes: true
+          body: |
+            ## Nexus Linux Lite ISO
+
+            Download the ISO and create a bootable USB with Rufus (Windows) or dd (Linux).
+
+            ### Minimum requirements
+            - CPU: 1 GHz x86-64
+            - RAM: 512 MB
+            - Storage: 8 GB
+
+            ### SHA256
+            $(sha256sum *.iso)

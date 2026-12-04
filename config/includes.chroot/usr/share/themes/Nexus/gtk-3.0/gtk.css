@@ -1,0 +1,235 @@
+/* Nexus Linux - GTK3 Theme (Windows 11 inspired) */
+
+@define-color theme_bg_color #f3f3f3;
+@define-color theme_fg_color #1a1a1a;
+@define-color theme_base_color #ffffff;
+@define-color theme_text_color #1a1a1a;
+@define-color theme_selected_bg_color #0078d4;
+@define-color theme_selected_fg_color #ffffff;
+@define-color borders #d9d9d9;
+@define-color unfocused_borders #e5e5e5;
+@define-color warning_color #ff9f1c;
+@define-color error_color #e81123;
+@define-color success_color #107c10;
+
+/* Window */
+window {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+/* Header bar */
+headerbar {
+    background: linear-gradient(to bottom, #fafafa, #f0f0f0);
+    border-bottom: 1px solid @borders;
+    min-height: 36px;
+    padding: 0 8px;
+}
+
+headerbar button {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 4px 8px;
+    min-height: 28px;
+}
+
+headerbar button:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: @borders;
+}
+
+headerbar button:active {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(to bottom, #ffffff, #f5f5f5);
+    border: 1px solid @borders;
+    border-radius: 4px;
+    padding: 6px 16px;
+    min-height: 28px;
+    color: @theme_fg_color;
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #f8f8f8, #eeeeee);
+    border-color: #b0b0b0;
+}
+
+button:active {
+    background: linear-gradient(to bottom, #e8e8e8, #e0e0e0);
+    border-color: #a0a0a0;
+}
+
+button.suggested-action {
+    background: linear-gradient(to bottom, #0078d4, #006cbd);
+    color: #ffffff;
+    border-color: #005a9e;
+}
+
+button.suggested-action:hover {
+    background: linear-gradient(to bottom, #1a86d9, #0078d4);
+}
+
+button.destructive-action {
+    background: linear-gradient(to bottom, #e81123, #d10f1e);
+    color: #ffffff;
+    border-color: #b00d1a;
+}
+
+/* Entry */
+entry {
+    background: @theme_base_color;
+    border: 1px solid @borders;
+    border-radius: 4px;
+    padding: 6px 8px;
+    min-height: 28px;
+}
+
+entry:focus {
+    border-color: @theme_selected_bg_color;
+    box-shadow: 0 0 0 1px @theme_selected_bg_color;
+}
+
+/* Notebook (tabs) */
+notebook {
+    background: @theme_bg_color;
+}
+
+notebook header {
+    background: @theme_bg_color;
+    border-bottom: 1px solid @borders;
+}
+
+notebook tab {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    padding: 6px 12px;
+    border-radius: 4px 4px 0 0;
+}
+
+notebook tab:checked {
+    background: @theme_base_color;
+    border-color: @borders;
+}
+
+/* Sidebar */
+.sidebar, .sidebar.view {
+    background: #fafafa;
+    border-right: 1px solid @borders;
+}
+
+/* Tree view / list */
+treeview.view {
+    background: @theme_base_color;
+}
+
+treeview.view:selected {
+    background: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+/* Scrollbars */
+scrollbar {
+    background: transparent;
+    border: none;
+}
+
+scrollbar slider {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Progress bar */
+progressbar trough {
+    background: #e5e5e5;
+    border-radius: 4px;
+    min-height: 6px;
+}
+
+progressbar progress {
+    background: @theme_selected_bg_color;
+    border-radius: 4px;
+}
+
+/* Switch */
+switch {
+    background: #cccccc;
+    border-radius: 12px;
+    min-width: 40px;
+    min-height: 20px;
+}
+
+switch:checked {
+    background: @theme_selected_bg_color;
+}
+
+switch slider {
+    background: #ffffff;
+    border-radius: 50%;
+    min-width: 16px;
+    min-height: 16px;
+    margin: 2px;
+}
+
+/* Menu */
+menu {
+    background: @theme_base_color;
+    border: 1px solid @borders;
+    border-radius: 6px;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+menuitem {
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+menuitem:hover {
+    background: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+/* Tooltip */
+tooltip {
+    background: #333333;
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* Dialog */
+dialog {
+    background: @theme_bg_color;
+}
+
+/* Scale (slider) */
+scale trough {
+    background: #e5e5e5;
+    border-radius: 4px;
+    min-height: 4px;
+}
+
+scale highlight {
+    background: @theme_selected_bg_color;
+    border-radius: 4px;
+}
+
+scale slider {
+    background: #ffffff;
+    border: 2px solid @theme_selected_bg_color;
+    border-radius: 50%;
+    min-width: 16px;
+    min-height: 16px;
+}
