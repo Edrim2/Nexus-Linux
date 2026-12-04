@@ -12,20 +12,24 @@ mkdir -p /etc/skel/Pictures
 cp /usr/share/backgrounds/nexus-wallpaper.svg /etc/skel/Pictures/ 2>/dev/null || true
 
 # Compositor (picom)
-mkdir -p /etc/xdg/picom
+mkdir -p /etc/skel/.config/picom
 cp /etc/xdg/picom/picom.conf /etc/skel/.config/picom/picom.conf 2>/dev/null || true
 
 # IceWM autostart
 mkdir -p /etc/skel/.icewm
 cp /etc/X11/icewm/autostart /etc/skel/.icewm/autostart 2>/dev/null || true
+
+# Configure lightdm to use IceWM
+mkdir -p /etc/lightdm
+cat > /etc/lightdm/lightdm.conf << 'LIGHTDM_EOF'
 [Seat:*]
 user-session=icewm
 greeter-session=lightdm-gtk-greeter
-EOF
+LIGHTDM_EOF
 
 # Configure GTK theme (Windows-like)
 mkdir -p /etc/skel/.config/gtk-3.0
-cat > /etc/skel/.config/gtk-3.0/settings.ini << 'EOF'
+cat > /etc/skel/.config/gtk-3.0/settings.ini << 'GTK_EOF'
 [Settings]
 gtk-theme-name=Nexus
 gtk-icon-theme-name=Papirus
@@ -42,6 +46,6 @@ gtk-xft-antialias=1
 gtk-xft-hinting=1
 gtk-xft-hintstyle=hintslight
 gtk-xft-rgba=rgb
-EOF
+GTK_EOF
 
 echo "Nexus Linux desktop configured."
