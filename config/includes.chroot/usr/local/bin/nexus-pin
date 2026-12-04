@@ -1,0 +1,58 @@
+#!/bin/bash
+# Nexus Linux - PIN setup script
+# Allows setting a PIN (like Windows) for user login
+set -e
+
+PIN_FILE="$HOME/.nexus-pin"
+PIN_CONFIG="$HOME/.config/nexus/pin.conf"
+
+mkdir -p "$HOME/.config/nexus"
+
+setup_pin() {
+    if command -v zenity >/dev/null 2>&1; then
+        PIN=$(zenity --entry --title="Configurar PIN" \
+            --text="Digite um PIN de 4-6 dígitos para desbloquear seu computador:" \
+            --hide-text 2>/dev/null)
+        if [ -n "$PIN" ] && [ ${#PIN} -ge 4 ] && [ ${#PIN} -le 6 ]; then
+            echo "$PIN" | sha256sum | cut -d' ' -f1 > "$PIN_FILE"
+            echo "PIN configurado com sucesso!"
+            echo "enabled=true" > "$PIN_CONFIG"
+        else
+            echo "PIN inválido. Use 4-6 dígitos."
+        fi
+    else
+        echo "zenity não encontrado. Instale para configurar PIN."
+    fi
+}
+
+check_pin() {
+    if [ -f "$PIN_FILE" ] && [ -f "$PIN_CONFIG" ]; then
+        if grep -q "enabled=true" "$PIN_CONFIG"; then
+            return 0
+        fi
+    fi
+    return 1
+}
+
+case "$1" in
+    setup)
+        setup_pin
+        ;;
+    check)
+        if check_pin; then
+            echo "PIN está configurado."
+        else
+            echo "PIN não configurado."
+        fi
+        ;;
+    remove)
+        rm -f "$PIN_FILE" "$PIN_CONFIG"
+        echo "PIN removido."
+        ;;
+    *)
+        echo "Uso: nexus-pin {setup|check|remove}"
+        echo "  setup  - Configurar um novo PIN"
+        echo "  check  - Verificar se PIN está configurado"
+        echo "  remove - Remover PIN"
+        ;;
+esac

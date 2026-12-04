@@ -1,0 +1,17 @@
+#%PAM-1.0
+
+# Nexus Linux - PAM configuration for lightdm (PIN support)
+
+auth    required    pam_env.so
+auth    sufficient  pam_exec.so /usr/local/bin/nexus-pin-verify
+auth    required    pam_unix.so nullok_secure
+auth    optional    pam_gnome_keyring.so
+
+account required    pam_unix.so
+
+password required   pam_unix.so obscure sha512
+
+session required    pam_limits.so
+session required    pam_unix.so
+session optional    pam_gnome_keyring.so auto_start
+session optional    pam_systemd.so

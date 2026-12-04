@@ -1,0 +1,46 @@
+#!/bin/bash
+# Nexus Linux - PAM PIN verification script
+# Called by PAM to verify user PIN
+set -e
+
+PIN_FILE="$HOME/.nexus-pin"
+PIN_CONFIG="$HOME/.config/nexus/pin.conf"
+
+# Check if PIN is enabled
+if [ ! -f "$PIN_CONFIG" ] || ! grep -q "enabled=true" "$PIN_CONFIG" 2>/dev/null; then
+    # PIN not configured, allow password login
+    exit 0
+fi
+
+# Check if PIN file exists
+if [ ! -f "$PIN_FILE" ]; then
+    exit 0
+fi
+
+# Read the expected PIN hash
+EXPECTED=$(cat "$PIN_FILE")
+
+# Read the entered PIN from PAM
+if [ -z "$PAM_AUTHTOK" ]; then
+    # No password provided, prompt for PIN
+    if command -v zenity >/dev/null 2>&1; then
+        ENTERED=$(zenity --entry --title="Nexus Linux" \
+            --text="Digite seu PIN:" --hide-text 2>/dev/null)
+    else
+        # Fallback to terminal
+        read -s -p "PIN: " ENTERED
+        echo
+    fi
+else
+    ENTERED="$PAM_AUTHTOK"
+fi
+
+# Hash the entered PIN
+ENTERED_HASH=$(echo "$ENTERED" | sha256sum | cut -d' ' -f1)
+
+# Compare
+if [ "$ENTERED_HASH" = "$EXPECTED" ]; then
+    exit 0
+else
+    exit 1
+fi

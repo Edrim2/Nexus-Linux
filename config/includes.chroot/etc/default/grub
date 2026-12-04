@@ -1,0 +1,11 @@
+# Nexus Linux - GRUB configuration (silent boot)
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=0
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_DISTRIBUTOR="Nexus Linux"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=0 rd.udev.log_level=0 vt.global_cursor_default=0"
+GRUB_CMDLINE_LINUX=""
+GRUB_DISABLE_OS_PROBER=true
+GRUB_DISABLE_RECOVERY="true"
+GRUB_GFXMODE=auto
+GRUB_GFXPAYLOAD_LINUX=keep

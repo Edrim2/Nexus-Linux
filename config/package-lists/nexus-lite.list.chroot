@@ -1,4 +1,3 @@
-
 # Nexus Linux - Lite Edition
 # Base system
 linux-image-amd64
@@ -34,9 +33,8 @@ gnome-screenshot
 xarchiver
 file-roller
 
-# Utilities
-zenity
-plymouth-themes
+# Internet and networking
+firefox-esr
 network-manager
 network-manager-gnome
 ca-certificates
@@ -57,10 +55,15 @@ usbutils
 xdg-utils
 xdg-user-dirs
 gnome-keyring
+zenity
+policykit-1
 
 # Installer
 calamares
 calamares-settings-debian
+
+# Fonts and icons
+fonts-dejavu-core
 fonts-noto
 papirus-icon-theme
 adwaita-icon-theme
@@ -68,4 +71,14 @@ adwaita-icon-theme
 # Windows-like look
 picom
 plymouth
-fonts-dejavu-core
+plymouth-themes
+
+# Programs (Windows-like experience)
+wine
+wine64
+winetricks
+steam
+discord
+
+# Compositor
+picom
