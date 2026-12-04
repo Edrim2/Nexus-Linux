@@ -11,8 +11,13 @@ cp /etc/X11/icewm/menu /etc/skel/.icewm/menu 2>/dev/null || true
 mkdir -p /etc/skel/Pictures
 cp /usr/share/backgrounds/nexus-wallpaper.svg /etc/skel/Pictures/ 2>/dev/null || true
 
-# Configure lightdm to use IceWM
-cat > /etc/lightdm/lightdm.conf << 'EOF'
+# Compositor (picom)
+mkdir -p /etc/xdg/picom
+cp /etc/xdg/picom/picom.conf /etc/skel/.config/picom/picom.conf 2>/dev/null || true
+
+# IceWM autostart
+mkdir -p /etc/skel/.icewm
+cp /etc/X11/icewm/autostart /etc/skel/.icewm/autostart 2>/dev/null || true
 [Seat:*]
 user-session=icewm
 greeter-session=lightdm-gtk-greeter

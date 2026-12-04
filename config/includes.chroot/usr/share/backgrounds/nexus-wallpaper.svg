@@ -1,33 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0a1628"/>
-      <stop offset="50%" stop-color="#0d2847"/>
-      <stop offset="100%" stop-color="#1a3a5c"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.4" r="0.6">
-      <stop offset="0%" stop-color="#0078d4" stop-opacity="0.3"/>
+    <!-- Windows 11 bloom gradient -->
+    <radialGradient id="bloom1" cx="0.3" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#0078d4" stop-opacity="0.6"/>
+      <stop offset="40%" stop-color="#0078d4" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#0078d4" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="bloom2" cx="0.7" cy="0.6" r="0.4">
+      <stop offset="0%" stop-color="#60cdff" stop-opacity="0.4"/>
+      <stop offset="40%" stop-color="#60cdff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#60cdff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom3" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#1a1a2e" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="50%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#1b2838"/>
+    </linearGradient>
   </defs>
-  <rect width="1920" height="1080" fill="url(#bg)"/>
-  <rect width="1920" height="1080" fill="url(#glow)"/>
-  <!-- Nexus logo (abstract N) -->
-  <g transform="translate(960,480)" opacity="0.15">
-    <rect x="-120" y="-80" width="40" height="160" fill="#0078d4" rx="4"/>
-    <rect x="80" y="-80" width="40" height="160" fill="#0078d4" rx="4"/>
-    <polygon points="-80,-80 80,80 80,40 -80,-40" fill="#0078d4"/>
+  <rect width="1920" height="1080" fill="url(#base)"/>
+  <rect width="1920" height="1080" fill="url(#bloom1)"/>
+  <rect width="1920" height="1080" fill="url(#bloom2)"/>
+  <rect width="1920" height="1080" fill="url(#bloom3)" opacity="0.3"/>
+  <!-- Subtle light rays -->
+  <g opacity="0.05">
+    <line x1="960" y1="0" x2="960" y2="1080" stroke="#ffffff" stroke-width="1"/>
+    <line x1="0" y1="540" x2="1920" y2="540" stroke="#ffffff" stroke-width="1"/>
   </g>
-  <!-- Subtle grid -->
-  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
-    <line x1="0" y1="270" x2="1920" y2="270"/>
-    <line x1="0" y1="540" x2="1920" y2="540"/>
-    <line x1="0" y1="810" x2="1920" y2="810"/>
-    <line x1="480" y1="0" x2="480" y2="1080"/>
-    <line x1="960" y1="0" x2="960" y2="1080"/>
-    <line x1="1440" y1="0" x2="1440" y2="1080"/>
-  </g>
-  <!-- Text -->
-  <text x="960" y="720" text-anchor="middle" font-family="sans-serif" font-size="48" font-weight="bold" fill="#ffffff" opacity="0.9">Nexus Linux</text>
-  <text x="960" y="760" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#0078d4" opacity="0.8">Leve por natureza. Livre por princípio.</text>
+  <!-- Nexus branding (subtle, bottom right) -->
+  <text x="1880" y="1050" text-anchor="end" font-family="sans-serif" font-size="14" fill="#ffffff" opacity="0.3">Nexus Linux</text>
 </svg>

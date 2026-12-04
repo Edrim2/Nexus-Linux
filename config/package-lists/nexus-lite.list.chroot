@@ -66,4 +66,6 @@ papirus-icon-theme
 adwaita-icon-theme
 
 # Windows-like look
-
+picom
+plymouth
+fonts-dejavu-core

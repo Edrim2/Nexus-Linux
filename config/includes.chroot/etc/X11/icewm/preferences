@@ -1,5 +1,7 @@
-# Nexus Linux - IceWM preferences (Windows-like)
-# Taskbar at bottom, like Windows
+# Nexus Linux - IceWM preferences (Windows 11 style)
+# Optimized for low-resource systems (1 core, 1GB RAM)
+
+# Taskbar at bottom, centered (Windows 11 style)
 TaskBarAtTop=0
 TaskBarDoubleHeight=0
 TaskBarShowClock=1
@@ -12,52 +14,58 @@ TaskBarShowCollapseButton=0
 TaskBarShowTray=1
 TaskBarAutoHide=0
 TaskBarKeepBelow=0
+TaskBarWidthPercentage=100
+TaskBarJustify="center"
 
-# Start menu
+# Start menu (Windows 11 style - centered)
 MenuButtonIcon="/usr/share/icons/nexus-logo.png"
-MenuButtonTitle="Iniciar"
+MenuButtonTitle=""
 
-# Window decorations
-BorderSizeX=4
-BorderSizeY=4
-TitleBarHeight=24
+# Window decorations (Windows 11 style - rounded, thin borders)
+BorderSizeX=2
+BorderSizeY=2
+TitleBarHeight=32
 TitleButtonsLeft=""
 TitleButtonsRight="xmi"
 TitleBarJustify=0
+RoundedCorners=1
 
-# Colors (Windows 10/11 style)
-ColorActiveTitleBar="#0078d4"
-ColorInactiveTitleBar="#3c3c3c"
+# Colors (Windows 11 style)
+ColorActiveTitleBar="#202020"
+ColorInactiveTitleBar="#f3f3f3"
 ColorActiveTitleBarText="#ffffff"
-ColorInactiveTitleBarText="#c8c8c8"
-ColorNormalBorder="#3c3c3c"
-ColorActiveBorder="#0078d4"
-ColorNormalButton="#e6e6e6"
-ColorNormalButtonText="#000000"
-ColorActiveButton="#0078d4"
+ColorInactiveTitleBarText="#202020"
+ColorNormalBorder="#e5e5e5"
+ColorActiveBorder="#0067c0"
+ColorNormalButton="#f3f3f3"
+ColorNormalButtonText="#202020"
+ColorActiveButton="#0067c0"
 ColorActiveButtonText="#ffffff"
-ColorNormalTaskBar="#1f1f1f"
-ColorActiveTaskBar="#0078d4"
-ColorNormalTaskBarText="#ffffff"
+ColorNormalTaskBar="#f3f3f3"
+ColorActiveTaskBar="#0067c0"
+ColorNormalTaskBarText="#202020"
 ColorActiveTaskBarText="#ffffff"
-ColorNormalMenu="#f3f3f3"
-ColorActiveMenuItem="#0078d4"
+ColorNormalMenu="#ffffff"
+ColorActiveMenuItem="#0067c0"
 ColorActiveMenuItemText="#ffffff"
-ColorNormalMenuItemText="#000000"
+ColorNormalMenuItemText="#202020"
+ColorClock="#202020"
+ColorClockText="#202020"
 
-# Fonts
+# Fonts (Segoe UI-like)
 TitleFontName="sans-serif:bold:size=10"
 MenuFontName="sans-serif:size=10"
 StatusFontName="sans-serif:size=10"
 TaskBarFontName="sans-serif:size=10"
 NormalButtonFontName="sans-serif:size=10"
+QuickSwitchFontName="sans-serif:size=10"
 
 # Desktop
-DesktopBackgroundImage="/usr/share/backgrounds/nexus-wallpaper.png"
+DesktopBackgroundImage="/usr/share/backgrounds/nexus-wallpaper.svg"
 DesktopBackgroundCenter=1
 DesktopBackgroundScaled=1
 
-# Behavior
+# Behavior (optimized for low resources)
 ClickToFocus=1
 FocusOnMap=1
 RaiseOnClick=1
@@ -66,6 +74,8 @@ PassFirstClickToClient=1
 AutoRaise=0
 SnapMove=1
 SnapDistance=8
+OpaqueMove=0
+OpaqueResize=0
 
 # Workspaces
 WorkspaceNames="1","2","3","4"
@@ -84,3 +94,9 @@ DoubleClickTime=400
 ConfirmLogout=1
 ShutdownCommand="systemctl poweroff"
 RebootCommand="systemctl reboot"
+
+# Performance optimizations
+Xinerama=0
+ShowTaskBar=1
+HideBordersMaximized=1
+MaximizeToWorkspace=1
