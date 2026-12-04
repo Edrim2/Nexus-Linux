@@ -57,6 +57,8 @@ xdg-user-dirs
 gnome-keyring
 zenity
 policykit-1
+pkexec
+polkitd
 
 # Installer
 calamares
@@ -82,9 +84,9 @@ plymouth-themes
 # Programs (Windows-like experience)
 wine
 wine64
-winetricks
+# winetricks - install via: wget -qO- https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks | sudo tee /usr/local/bin/winetricks && sudo chmod +x /usr/local/bin/winetricks
+# steam - install via: sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install steam
 # discord - install via Flatpak: flatpak install flathub com.discordapp.Discord
-steam
 
 # Wallpaper management
 feh
