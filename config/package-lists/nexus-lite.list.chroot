@@ -56,7 +56,6 @@ xdg-utils
 xdg-user-dirs
 gnome-keyring
 zenity
-policykit-1
 pkexec
 polkitd
 
