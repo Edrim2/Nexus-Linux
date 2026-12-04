@@ -1,43 +1,26 @@
 # Nexus Linux - Plymouth boot splash script
-# Dark blue background with Nexus logo and progress bar
+# Minimal version: text only, no external images
 
 Window.SetBackgroundTopColor(0.04, 0.09, 0.16);
 Window.SetBackgroundBottomColor(0.04, 0.09, 0.16);
 
-# Logo
-logo.image = Image("nexus-logo.png");
-logo.sprite = Sprite(logo.image);
-logo.sprite.SetX(Window.GetWidth() / 2 - logo.image.GetWidth() / 2);
-logo.sprite.SetY(Window.GetHeight() / 2 - logo.image.GetHeight() / 2 - 40);
-logo.sprite.SetOpacity(1);
+# Title
+title.image = Image.Text("Nexus Linux", 1, 1, 1, 1, "Sans Bold 28");
+title.sprite = Sprite(title.image);
+title.sprite.SetX(Window.GetWidth() / 2 - title.image.GetWidth() / 2);
+title.sprite.SetY(Window.GetHeight() / 2 - 50);
+title.sprite.SetOpacity(1);
 
-# Text
-text.image = Image.Text("Nexus Linux", 1, 1, 1, 1, "Sans 14");
-text.sprite = Sprite(text.image);
-text.sprite.SetX(Window.GetWidth() / 2 - text.image.GetWidth() / 2);
-text.sprite.SetY(Window.GetHeight() / 2 + 40);
-text.sprite.SetOpacity(0.9);
+# Subtitle
+subtitle.image = Image.Text("Leve por natureza. Livre por princípio.", 0.6, 0.7, 0.9, 1, "Sans 12");
+subtitle.sprite = Sprite(subtitle.image);
+subtitle.sprite.SetX(Window.GetWidth() / 2 - subtitle.image.GetWidth() / 2);
+subtitle.sprite.SetY(Window.GetHeight() / 2);
+subtitle.sprite.SetOpacity(0.8);
 
-# Progress bar
-progress_box.image = Image("progress-box.png");
-progress_box.sprite = Sprite(progress_box.image);
-progress_box.sprite.SetX(Window.GetWidth() / 2 - progress_box.image.GetWidth() / 2);
-progress_box.sprite.SetY(Window.GetHeight() / 2 + 80);
-
-progress_bar.image = Image("progress-bar.png");
-progress_bar.sprite = Sprite(progress_bar.image);
-progress_bar.sprite.SetX(Window.GetWidth() / 2 - progress_bar.image.GetWidth() / 2);
-progress_bar.sprite.SetY(Window.GetHeight() / 2 + 80);
-progress_bar_original_width = progress_bar.image.GetWidth();
-progress_bar.sprite.SetImage(progress_bar.image);
-
-fun progress_callback(duration, progress) {
-    if (progress_bar.image.GetWidth() != Math.Int(progress_bar_original_width * progress)) {
-        progress_bar.image = Image("progress-bar.png");
-        progress_bar.sprite.SetImage(progress_bar.image);
-    }
-    progress_bar.sprite.SetX(Window.GetWidth() / 2 - progress_bar_original_width / 2);
-    progress_bar.sprite.SetClip(0, 0, progress_bar_original_width * progress, progress_bar.image.GetHeight());
-}
-
-Plymouth.SetBootProgressFunction(progress_callback);
+# Progress indicator (simple text)
+progress.image = Image.Text("Carregando...", 0.5, 0.6, 0.8, 1, "Sans 10");
+progress.sprite = Sprite(progress.image);
+progress.sprite.SetX(Window.GetWidth() / 2 - progress.image.GetWidth() / 2);
+progress.sprite.SetY(Window.GetHeight() / 2 + 50);
+progress.sprite.SetOpacity(0.6);
