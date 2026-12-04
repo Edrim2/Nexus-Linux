@@ -1,0 +1,42 @@
+#!/bin/bash
+# Nexus Linux - Post-install hook: configure Windows-like desktop
+set -e
+
+# Set default IceWM session for all users
+mkdir -p /etc/skel/.icewm
+cp /etc/X11/icewm/preferences /etc/skel/.icewm/preferences 2>/dev/null || true
+cp /etc/X11/icewm/menu /etc/skel/.icewm/menu 2>/dev/null || true
+
+# Set default wallpaper
+mkdir -p /etc/skel/Pictures
+cp /usr/share/backgrounds/nexus-wallpaper.svg /etc/skel/Pictures/ 2>/dev/null || true
+
+# Configure lightdm to use IceWM
+cat > /etc/lightdm/lightdm.conf << 'EOF'
+[Seat:*]
+user-session=icewm
+greeter-session=lightdm-gtk-greeter
+EOF
+
+# Configure GTK theme (Windows-like)
+mkdir -p /etc/skel/.config/gtk-3.0
+cat > /etc/skel/.config/gtk-3.0/settings.ini << 'EOF'
+[Settings]
+gtk-theme-name=Materia
+gtk-icon-theme-name=Papirus
+gtk-font-name=Sans 10
+gtk-cursor-theme-name=Adwaita
+gtk-cursor-theme-size=24
+gtk-toolbar-style=GTK_TOOLBAR_BOTH
+gtk-toolbar-icon-size=GTK_ICON_SIZE_LARGE_TOOLBAR
+gtk-button-images=1
+gtk-menu-images=1
+gtk-enable-event-sounds=1
+gtk-enable-input-feedback-sounds=0
+gtk-xft-antialias=1
+gtk-xft-hinting=1
+gtk-xft-hintstyle=hintslight
+gtk-xft-rgba=rgb
+EOF
+
+echo "Nexus Linux desktop configured."

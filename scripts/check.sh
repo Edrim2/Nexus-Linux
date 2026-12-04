@@ -50,6 +50,11 @@ check_file "config/includes.chroot/etc/issue"
 check_file "config/includes.chroot/etc/motd"
 check_file "config/includes.chroot/etc/apt/sources.list.d/debian.sources"
 check_file "config/includes.chroot/etc/live/config.conf.d/10-user-setup.conf"
+check_file "config/includes.chroot/etc/X11/icewm/preferences"
+check_file "config/includes.chroot/etc/X11/icewm/menu"
+check_file "config/includes.chroot/usr/share/backgrounds/nexus-wallpaper.svg"
+check_file "config/includes.chroot/etc/calamares/settings.conf"
+check_file "config/includes.chroot/etc/calamares/branding/nexus/branding.desc"
 
 echo
 echo "[3/5] Validating Nexus identity..."

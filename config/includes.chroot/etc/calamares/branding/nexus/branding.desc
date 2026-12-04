@@ -1,0 +1,29 @@
+# Calamares branding for Nexus Linux
+componentName: nexus
+
+welcomeStyleCalamares: false
+
+style:
+  sidebarBackground: "#0a1628"
+  sidebarText: "#ffffff"
+  sidebarTextSelect: "#0078d4"
+  sidebarTextHighlight: "#0078d4"
+
+images:
+  productLogo: "/usr/share/icons/nexus-logo.png"
+  productIcon: "/usr/share/icons/nexus-logo.png"
+  productWelcome: "/usr/share/backgrounds/nexus-wallpaper.svg"
+
+slideshow: "show.qml"
+
+strings:
+  productName: "Nexus Linux"
+  shortProductName: "Nexus"
+  version: "0.1"
+  shortVersion: "0.1"
+  versionedName: "Nexus Linux 0.1"
+  bootloaderEntryName: "Nexus Linux"
+  productUrl: "https://github.com/Edrim2/Nexus-Linux"
+  supportUrl: "https://github.com/Edrim2/Nexus-Linux/issues"
+  knownIssuesUrl: "https://github.com/Edrim2/Nexus-Linux/issues"
+  releaseNotesUrl: "https://github.com/Edrim2/Nexus-Linux/releases"

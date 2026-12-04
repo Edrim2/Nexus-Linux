@@ -1,0 +1,42 @@
+# Nexus Linux - IceWM menu (Windows-like Start Menu)
+prog "Firefox" /usr/share/icons/hicolor/48x48/apps/firefox.png firefox
+prog "Gerenciador de Arquivos" /usr/share/icons/Papirus/48x48/apps/file-manager.png pcmanfm
+prog "Terminal" /usr/share/icons/Papirus/48x48/apps/terminal.png lxterminal
+prog "Calculadora" /usr/share/icons/Papirus/48x48/apps/accessories-calculator.png galculator
+prog "Editor de Texto" /usr/share/icons/Papirus/48x48/apps/accessories-text-editor.png mousepad
+prog "Visualizador de Imagens" /usr/share/icons/Papirus/48x48/apps/image-viewer.png gpicview
+prog "Captura de Tela" /usr/share/icons/Papirus/48x48/apps/camera-photo.png scrot -s
+prog "Gerenciador de Pacotes" /usr/share/icons/Papirus/48x48/apps/system-software-install.png synaptic
+
+menu "Sistema" folder {
+    prog "Configurações" /usr/share/icons/Papirus/48x48/apps/preferences-system.png lxrandr
+    prog "Monitor de Sistema" /usr/share/icons/Papirus/48x48/apps/utilities-system-monitor.png htop
+    prog "Gerenciador de Arquivos" /usr/share/icons/Papirus/48x48/apps/file-manager.png pcmanfm
+    prog "Terminal" /usr/share/icons/Papirus/48x48/apps/terminal.png lxterminal
+}
+
+menu "Acessórios" folder {
+    prog "Calculadora" /usr/share/icons/Papirus/48x48/apps/accessories-calculator.png galculator
+    prog "Editor de Texto" /usr/share/icons/Papirus/48x48/apps/accessories-text-editor.png mousepad
+    prog "Captura de Tela" /usr/share/icons/Papirus/48x48/apps/camera-photo.png scrot -s
+    prog "Gerenciador de Arquivos Compactados" /usr/share/icons/Papirus/48x48/apps/file-roller.png file-roller
+}
+
+menu "Internet" folder {
+    prog "Firefox" /usr/share/icons/hicolor/48x48/apps/firefox.png firefox
+    prog "Gerenciador de Rede" /usr/share/icons/Papirus/48x48/apps/network-wired.png nm-connection-editor
+}
+
+menu "Gráficos" folder {
+    prog "Visualizador de Imagens" /usr/share/icons/Papirus/48x48/apps/image-viewer.png gpicview
+    prog "Captura de Tela" /usr/share/icons/Papirus/48x48/apps/camera-photo.png scrot -s
+}
+
+menu "Som e Vídeo" folder {
+    prog "Controle de Volume" /usr/share/icons/Papirus/48x48/apps/multimedia-volume-control.png pavucontrol
+}
+
+separator
+
+prog "Desligar" /usr/share/icons/Papirus/48x48/actions/system-shutdown.png systemctl poweroff
+prog "Reiniciar" /usr/share/icons/Papirus/48x48/actions/system-reboot.png systemctl reboot

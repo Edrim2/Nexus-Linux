@@ -24,6 +24,15 @@ mousepad
 udisks2
 gvfs
 gvfs-backends
+galculator
+gpicview
+scrot
+synaptic
+lxrandr
+arandr
+gnome-screenshot
+xarchiver
+file-roller
 
 # Internet and networking
 firefox-esr
@@ -33,6 +42,8 @@ ca-certificates
 
 # Audio
 alsa-utils
+pulseaudio
+pavucontrol
 
 # Essential tools
 sudo
@@ -44,7 +55,17 @@ pciutils
 usbutils
 xdg-utils
 xdg-user-dirs
+policykit-1
+gnome-keyring
 
-# Fonts and icons
-fonts-dejavu-core
+# Installer
+calamares
+calamares-settings-debian
+fonts-noto
+papirus-icon-theme
 adwaita-icon-theme
+materia-gtk-theme
+
+# Windows-like look
+gtk2-engines-murrine
+gtk-murrine-engine

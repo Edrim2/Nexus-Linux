@@ -1,0 +1,86 @@
+# Nexus Linux - IceWM preferences (Windows-like)
+# Taskbar at bottom, like Windows
+TaskBarAtTop=0
+TaskBarDoubleHeight=0
+TaskBarShowClock=1
+TaskBarShowCPUStatus=0
+TaskBarShowMailboxStatus=0
+TaskBarShowNetStatus=0
+TaskBarShowWindowListMenu=0
+TaskBarShowStartMenu=1
+TaskBarShowCollapseButton=0
+TaskBarShowTray=1
+TaskBarAutoHide=0
+TaskBarKeepBelow=0
+
+# Start menu
+MenuButtonIcon="/usr/share/icons/nexus-logo.png"
+MenuButtonTitle="Iniciar"
+
+# Window decorations
+BorderSizeX=4
+BorderSizeY=4
+TitleBarHeight=24
+TitleButtonsLeft=""
+TitleButtonsRight="xmi"
+TitleBarJustify=0
+
+# Colors (Windows 10/11 style)
+ColorActiveTitleBar="#0078d4"
+ColorInactiveTitleBar="#3c3c3c"
+ColorActiveTitleBarText="#ffffff"
+ColorInactiveTitleBarText="#c8c8c8"
+ColorNormalBorder="#3c3c3c"
+ColorActiveBorder="#0078d4"
+ColorNormalButton="#e6e6e6"
+ColorNormalButtonText="#000000"
+ColorActiveButton="#0078d4"
+ColorActiveButtonText="#ffffff"
+ColorNormalTaskBar="#1f1f1f"
+ColorActiveTaskBar="#0078d4"
+ColorNormalTaskBarText="#ffffff"
+ColorActiveTaskBarText="#ffffff"
+ColorNormalMenu="#f3f3f3"
+ColorActiveMenuItem="#0078d4"
+ColorActiveMenuItemText="#ffffff"
+ColorNormalMenuItemText="#000000"
+
+# Fonts
+TitleFontName="sans-serif:bold:size=10"
+MenuFontName="sans-serif:size=10"
+StatusFontName="sans-serif:size=10"
+TaskBarFontName="sans-serif:size=10"
+NormalButtonFontName="sans-serif:size=10"
+
+# Desktop
+DesktopBackgroundImage="/usr/share/backgrounds/nexus-wallpaper.png"
+DesktopBackgroundCenter=1
+DesktopBackgroundScaled=1
+
+# Behavior
+ClickToFocus=1
+FocusOnMap=1
+RaiseOnClick=1
+RaiseOnFocus=0
+PassFirstClickToClient=1
+AutoRaise=0
+SnapMove=1
+SnapDistance=8
+
+# Workspaces
+WorkspaceNames="1","2","3","4"
+ShowWorkspaceStatus=0
+
+# Quick switch
+QuickSwitch=1
+QuickSwitchToAllWorkspaces=1
+QuickSwitchRaise=1
+
+# Double click
+DoubleClickDist=5
+DoubleClickTime=400
+
+# Misc
+ConfirmLogout=1
+ShutdownCommand="systemctl poweroff"
+RebootCommand="systemctl reboot"
