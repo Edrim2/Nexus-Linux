@@ -62,8 +62,14 @@ policykit-1
 calamares
 calamares-settings-debian
 
-# Fonts and icons
-fonts-dejavu-core
+# Language support
+locales
+language-pack-pt
+language-pack-es
+language-pack-en
+# Fonts for multiple languages
+fonts-noto-cjk
+fonts-noto-color-emoji
 fonts-noto
 papirus-icon-theme
 adwaita-icon-theme

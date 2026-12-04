@@ -1,0 +1,29 @@
+#!/bin/bash
+# Nexus Linux - Language configuration script
+set -e
+
+LOCALE_DIR="/etc/locale.gen"
+LOCALES=("pt_BR.UTF-8 UTF-8" "es_ES.UTF-8 UTF-8" "en_US.UTF-8 UTF-8")
+
+# Generate locales
+for locale in "${LOCALES[@]}"; do
+    if ! grep -q "^$locale" "$LOCALE_DIR" 2>/dev/null; then
+        echo "$locale" >> "$LOCALE_DIR"
+    fi
+done
+
+# Uncomment locales in locale.gen
+sed -i 's/^# *\(pt_BR.UTF-8\)/\1/' "$LOCALE_DIR"
+sed -i 's/^# *\(es_ES.UTF-8\)/\1/' "$LOCALE_DIR"
+sed -i 's/^# *\(en_US.UTF-8\)/\1/' "$LOCALE_DIR"
+
+# Generate
+locale-gen 2>/dev/null || true
+
+# Set default
+if [ -f /etc/default/locale ]; then
+    echo 'LANG=pt_BR.UTF-8' > /etc/default/locale
+    echo 'LANGUAGE=pt_BR:es:en' >> /etc/default/locale
+fi
+
+echo "Locales configured: pt_BR, es_ES, en_US"

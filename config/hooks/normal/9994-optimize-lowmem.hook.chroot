@@ -1,0 +1,36 @@
+#!/bin/bash
+# Nexus Linux - Post-install hook: optimize for low-resource systems
+set -e
+
+# Disable unnecessary services for low-resource systems
+systemctl mask bluetooth.service 2>/dev/null || true
+systemctl mask cups.service 2>/dev/null || true
+systemctl mask cups-browsed.service 2>/dev/null || true
+systemctl mask ModemManager.service 2>/dev/null || true
+systemctl mask wpa_supplicant.service 2>/dev/null || true
+
+# Enable essential services
+systemctl enable NetworkManager.service 2>/dev/null || true
+systemctl enable lightdm.service 2>/dev/null || true
+
+# Configure journald
+mkdir -p /etc/systemd/journald.conf.d
+cat > /etc/systemd/journald.conf.d/nexus.conf << 'EOF'
+[Journal]
+SystemMaxUse=50M
+SystemMaxFileSize=10M
+MaxRetentionSec=1week
+Compress=yes
+EOF
+
+# Configure kernel sysctl
+sysctl -p /etc/sysctl.d/99-nexus-lowmem.conf 2>/dev/null || true
+
+# Make scripts executable
+chmod +x /usr/local/bin/nexus-center
+chmod +x /usr/local/bin/nexus-locale-setup
+chmod +x /usr/local/bin/nexus-pin
+chmod +x /usr/local/bin/nexus-pin-verify
+chmod +x /usr/local/bin/nexus-first-boot.sh
+
+echo "Nexus Linux: system optimized for low-resource."

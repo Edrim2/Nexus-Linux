@@ -1,0 +1,121 @@
+#!/bin/bash
+# Nexus Center - Configuration app for Nexus Linux
+# Uses zenity for GUI (lightweight)
+
+TITLE="Nexus Center"
+ICON="/usr/share/icons/nexus-logo.svg"
+
+show_main_menu() {
+    CHOICE=$(zenity --list --title="$TITLE" --text="Configurações do Nexus Linux" \
+        --column="Categoria" --column="Descrição" \
+        "Aparência" "Tema, wallpaper, ícones" \
+        "PIN" "Configurar PIN de desbloqueio" \
+        "Sistema" "Informações do sistema" \
+        "Rede" "Configurações de rede" \
+        "Som" "Volume e dispositivos de áudio" \
+        "Display" "Resolução e monitores" \
+        "Atualizações" "Verificar atualizações" \
+        --width=400 --height=350 2>/dev/null)
+    
+    case "$CHOICE" in
+        "Aparência") show_appearance ;;
+        "PIN") show_pin ;;
+        "Sistema") show_system ;;
+        "Rede") show_network ;;
+        "Som") show_audio ;;
+        "Display") show_display ;;
+        "Atualizações") show_updates ;;
+    esac
+}
+
+show_appearance() {
+    CHOICE=$(zenity --list --title="Aparência" --text="Configurações de aparência" \
+        --column="Opção" --column="Descrição" \
+        "Tema GTK" "Alterar tema do sistema" \
+        "Wallpaper" "Alterar papel de parede" \
+        "Ícones" "Alterar tema de ícones" \
+        "Cursor" "Alterar cursor do mouse" \
+        --width=350 --height=250 2>/dev/null)
+    
+    case "$CHOICE" in
+        "Tema GTK")
+            THEME=$(zenity --list --title="Tema GTK" --text="Escolha um tema:" \
+                --column="Tema" "Nexus" "Materia" "Adwaita" 2>/dev/null)
+            if [ -n "$THEME" ]; then
+                sed -i "s/gtk-theme-name=.*/gtk-theme-name=$THEME/" ~/.config/gtk-3.0/settings.ini
+                zenity --info --title="Nexus Center" --text="Tema alterado para $THEME. Reinicie as aplicações para aplicar." 2>/dev/null
+            fi
+            ;;
+        "Wallpaper")
+            FILE=$(zenity --file-selection --title="Escolher Wallpaper" --file-filter="*.svg *.png *.jpg" 2>/dev/null)
+            if [ -n "$FILE" ]; then
+                pcmanfm --set-wallpaper="$FILE" 2>/dev/null
+                zenity --info --title="Nexus Center" --text="Wallpaper alterado!" 2>/dev/null
+            fi
+            ;;
+    esac
+    show_main_menu
+}
+
+show_pin() {
+    CHOICE=$(zenity --list --title="PIN" --text="Configurações de PIN" \
+        --column="Opção" --column="Descrição" \
+        "Configurar PIN" "Definir um novo PIN de 4-6 dígitos" \
+        "Verificar PIN" "Verificar se PIN está configurado" \
+        "Remover PIN" "Remover PIN e usar senha" \
+        --width=350 --height=200 2>/dev/null)
+    
+    case "$CHOICE" in
+        "Configurar PIN")
+            nexus-pin setup
+            ;;
+        "Verificar PIN")
+            nexus-pin check
+            ;;
+        "Remover PIN")
+            nexus-pin remove
+            ;;
+    esac
+    show_main_menu
+}
+
+show_system() {
+    INFO=$(cat << EOF
+Nexus Linux 0.1
+Base: Debian Trixie
+Desktop: IceWM (Windows 11 style)
+Kernel: $(uname -r)
+CPU: $(nproc) core(s)
+RAM: $(free -h | awk '/^Mem:/ {print $2}')
+Disco: $(df -h / | awk 'NR==2 {print $2}')
+EOF
+    )
+    zenity --info --title="Informações do Sistema" --text="$INFO" --width=300 2>/dev/null
+    show_main_menu
+}
+
+show_network() {
+    nm-connection-editor 2>/dev/null || zenity --info --text="NetworkManager não disponível" 2>/dev/null
+    show_main_menu
+}
+
+show_audio() {
+    pavucontrol 2>/dev/null || zenity --info --text="PulseAudio não disponível" 2>/dev/null
+    show_main_menu
+}
+
+show_display() {
+    lxrandr 2>/dev/null || arandr 2>/dev/null || zenity --info --text="Configuração de display não disponível" 2>/dev/null
+    show_main_menu
+}
+
+show_updates() {
+    if zenity --question --title="Atualizações" --text="Verificar atualizações do sistema?" 2>/dev/null; then
+        (sudo apt update && sudo apt upgrade -y) 2>&1 | zenity --progress --title="Atualizando" --text="Verificando atualizações..." --pulsate --auto-close 2>/dev/null
+        zenity --info --title="Nexus Center" --text="Atualização concluída!" 2>/dev/null
+    fi
+    show_main_menu
+}
+
+# Start
+show_main_menu

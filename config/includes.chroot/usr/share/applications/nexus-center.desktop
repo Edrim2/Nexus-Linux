@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Nexus Center
+Comment=Configurações do Nexus Linux
+Exec=nexus-center
+Icon=nexus-logo
+Type=Application
+Categories=Settings;System;
+Terminal=false
+StartupNotify=true
