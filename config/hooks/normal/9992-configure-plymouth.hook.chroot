@@ -1,0 +1,11 @@
+#!/bin/bash
+# Nexus Linux - Post-install hook: configure Plymouth boot splash
+set -e
+
+# Set Nexus as default Plymouth theme
+plymouth-set-default-theme nexus 2>/dev/null || true
+
+# Update initramfs
+update-initramfs -u 2>/dev/null || true
+
+echo "Nexus Plymouth theme configured."

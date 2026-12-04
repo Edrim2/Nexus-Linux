@@ -34,8 +34,9 @@ gnome-screenshot
 xarchiver
 file-roller
 
-# Internet and networking
-firefox-esr
+# Utilities
+zenity
+plymouth-themes
 network-manager
 network-manager-gnome
 ca-certificates

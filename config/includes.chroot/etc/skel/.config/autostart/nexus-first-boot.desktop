@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nexus First Boot
+Comment=First boot setup for Nexus Linux
+Exec=/usr/local/bin/nexus-first-boot.sh
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
