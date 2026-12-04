@@ -88,3 +88,7 @@ discord
 
 # Wallpaper management
 feh
+
+# Flatpak (for more apps)
+flatpak
+gnome-software-plugin-flatpak

@@ -1,0 +1,76 @@
+#!/bin/bash
+# Nexus Linux - Update system
+# Checks and applies system updates
+set -e
+
+UPDATE_LOG="/var/log/nexus-update.log"
+LOCK_FILE="/tmp/nexus-update.lock"
+
+# Check if already running
+if [ -f "$LOCK_FILE" ]; then
+    echo "Update already in progress. Exiting."
+    exit 1
+fi
+touch "$LOCK_FILE"
+trap "rm -f $LOCK_FILE" EXIT
+
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$UPDATE_LOG"
+}
+
+log "=== Nexus Linux Update Started ==="
+
+# Check for internet
+if ! ping -c 1 -W 3 deb.debian.org >/dev/null 2>&1; then
+    log "ERROR: No internet connection."
+    if command -v zenity >/dev/null 2>&1; then
+        zenity --error --title="Nexus Update" --text="Sem conexão com a internet." 2>/dev/null
+    fi
+    exit 1
+fi
+
+# Update package lists
+log "Updating package lists..."
+apt-get update 2>&1 | tee -a "$UPDATE_LOG"
+
+# Check for upgradable packages
+UPGRADABLE=$(apt list --upgradable 2>/dev/null | grep -v "Listing" | wc -l)
+log "Packages to upgrade: $UPGRADABLE"
+
+if [ "$UPGRADABLE" -eq 0 ]; then
+    log "System is up to date."
+    if command -v zenity >/dev/null 2>&1; then
+        zenity --info --title="Nexus Update" --text="Sistema já está atualizado!" 2>/dev/null
+    fi
+    exit 0
+fi
+
+# Show what will be updated
+if command -v zenity >/dev/null 2>&1; then
+    if ! zenity --question --title="Nexus Update" \
+        --text="$UPGRADABLE pacotes serão atualizados. Deseja continuar?" 2>/dev/null; then
+        log "Update cancelled by user."
+        exit 0
+    fi
+fi
+
+# Apply updates
+log "Applying updates..."
+apt-get upgrade -y 2>&1 | tee -a "$UPDATE_LOG"
+
+# Clean up
+log "Cleaning up..."
+apt-get autoremove -y 2>&1 | tee -a "$UPDATE_LOG"
+apt-get autoclean 2>&1 | tee -a "$UPDATE_LOG"
+
+# Update Flatpak if available
+if command -v flatpak >/dev/null 2>&1; then
+    log "Updating Flatpak apps..."
+    flatpak update -y 2>&1 | tee -a "$UPDATE_LOG" || true
+fi
+
+log "=== Nexus Linux Update Completed ==="
+
+if command -v zenity >/dev/null 2>&1; then
+    zenity --info --title="Nexus Update" --text="Sistema atualizado com sucesso!" 2>/dev/null
+fi

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Nexus Update
+Comment=Atualizar o sistema
+Exec=gksudo nexus-update 2>/dev/null || sudo nexus-update
+Icon=system-software-update
+Type=Application
+Categories=System;Settings;
+Terminal=false
+StartupNotify=true
