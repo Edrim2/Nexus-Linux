@@ -2,9 +2,9 @@
 # Nexus Linux - Post-install hook: configure Flatpak and Flathub
 set -e
 
-# Add Flathub repository
+# Install Discord via Flatpak (not available in Debian repos)
 if command -v flatpak >/dev/null 2>&1; then
-    flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo 2>/dev/null || true
+    flatpak install -y flathub com.discordapp.Discord 2>/dev/null || true
 fi
 
 # Make scripts executable

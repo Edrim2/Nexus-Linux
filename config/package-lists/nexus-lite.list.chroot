@@ -62,12 +62,12 @@ policykit-1
 calamares
 calamares-settings-debian
 
-# Language support
+# Language support (Debian packages, not Ubuntu)
 locales
-language-pack-pt
-language-pack-es
-language-pack-en
+task-portuguese
+task-spanish
 # Fonts for multiple languages
+fonts-noto
 fonts-noto-cjk
 fonts-noto-color-emoji
 fonts-noto
@@ -83,8 +83,8 @@ plymouth-themes
 wine
 wine64
 winetricks
+# discord - install via Flatpak: flatpak install flathub com.discordapp.Discord
 steam
-discord
 
 # Wallpaper management
 feh
