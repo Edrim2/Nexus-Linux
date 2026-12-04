@@ -1,0 +1,118 @@
+#!/bin/bash
+# Nexus Linux - Wallpaper management system
+# Allows users to set custom wallpapers
+set -e
+
+WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+CURRENT_WALLPAPER="$HOME/.config/nexus/wallpaper.conf"
+DEFAULT_WALLPAPER="/usr/share/backgrounds/nexus-wallpaper.svg"
+
+# Create wallpaper directory
+mkdir -p "$WALLPAPER_DIR"
+mkdir -p "$HOME/.config/nexus"
+
+# Get current wallpaper
+get_current() {
+    if [ -f "$CURRENT_WALLPAPER" ]; then
+        cat "$CURRENT_WALLPAPER"
+    else
+        echo "$DEFAULT_WALLPAPER"
+    fi
+}
+
+# Set wallpaper
+set_wallpaper() {
+    local FILE="$1"
+    if [ -f "$FILE" ]; then
+        # Save the choice
+        echo "$FILE" > "$CURRENT_WALLPAPER"
+        # Apply with pcmanfm
+        if command -v pcmanfm >/dev/null 2>&1; then
+            pcmanfm --set-wallpaper="$FILE" 2>/dev/null || true
+        fi
+        # Also apply with feh if available
+        if command -v feh >/dev/null 2>&1; then
+            feh --bg-scale "$FILE" 2>/dev/null || true
+        fi
+        # Apply with xwallpaper if available
+        if command -v xwallpaper >/dev/null 2>&1; then
+            xwallpaper --zoom "$FILE" 2>/dev/null || true
+        fi
+        echo "Wallpaper alterado para: $FILE"
+    else
+        echo "Arquivo não encontrado: $FILE"
+        return 1
+    fi
+}
+
+# Reset to default
+reset_wallpaper() {
+    set_wallpaper "$DEFAULT_WALLPAPER"
+}
+
+# List available wallpapers
+list_wallpapers() {
+    echo "Wallpapers disponíveis:"
+    echo "  [Padrão] $DEFAULT_WALLPAPER"
+    if [ -d "$WALLPAPER_DIR" ]; then
+        for f in "$WALLPAPER_DIR"/*; do
+            [ -f "$f" ] && echo "  $f"
+        done
+    fi
+}
+
+# Import a wallpaper
+import_wallpaper() {
+    local FILE="$1"
+    if [ -f "$FILE" ]; then
+        local NAME=$(basename "$FILE")
+        cp "$FILE" "$WALLPAPER_DIR/$NAME"
+        echo "Wallpaper importado: $WALLPAPER_DIR/$NAME"
+        set_wallpaper "$WALLPAPER_DIR/$NAME"
+    else
+        echo "Arquivo não encontrado: $FILE"
+        return 1
+    fi
+}
+
+# Apply saved wallpaper (called on boot)
+apply_saved() {
+    local WP=$(get_current)
+    if [ -f "$WP" ]; then
+        set_wallpaper "$WP"
+    else
+        set_wallpaper "$DEFAULT_WALLPAPER"
+    fi
+}
+
+case "$1" in
+    set)
+        set_wallpaper "$2"
+        ;;
+    reset)
+        reset_wallpaper
+        ;;
+    list)
+        list_wallpapers
+        ;;
+    import)
+        import_wallpaper "$2"
+        ;;
+    apply)
+        apply_saved
+        ;;
+    get)
+        get_current
+        ;;
+    *)
+        echo "Nexus Wallpaper Manager"
+        echo "Uso: nexus-wallpaper {set|reset|list|import|apply|get} [arquivo]"
+        echo ""
+        echo "  set <arquivo>    - Definir wallpaper"
+        echo "  reset            - Restaurar wallpaper padrão"
+        echo "  list             - Listar wallpapers disponíveis"
+        echo "  import <arquivo> - Importar wallpaper para a pasta"
+        echo "  apply            - Aplicar wallpaper salvo (usado no boot)"
+        echo "  get              - Mostrar wallpaper atual"
+        ;;
+esac

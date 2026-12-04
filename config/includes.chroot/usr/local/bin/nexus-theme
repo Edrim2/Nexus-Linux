@@ -1,0 +1,74 @@
+#!/bin/bash
+# Nexus Linux - Theme switcher (dark/light mode)
+set -e
+
+CONFIG_FILE="$HOME/.config/nexus/theme.conf"
+GTK3_SETTINGS="$HOME/.config/gtk-3.0/settings.ini"
+
+mkdir -p "$HOME/.config/nexus"
+
+get_current_theme() {
+    if [ -f "$CONFIG_FILE" ]; then
+        cat "$CONFIG_FILE"
+    else
+        echo "light"
+    fi
+}
+
+set_theme() {
+    local MODE="$1"
+    echo "$MODE" > "$CONFIG_FILE"
+    
+    if [ "$MODE" = "dark" ]; then
+        GTK_THEME="Nexus-Dark"
+        GTK_ICON="Papirus-Dark"
+        WALLPAPER="/usr/share/backgrounds/nexus-wallpaper-dark.svg"
+    else
+        GTK_THEME="Nexus"
+        GTK_ICON="Papirus"
+        WALLPAPER="/usr/share/backgrounds/nexus-wallpaper.svg"
+    fi
+    
+    # Update GTK settings
+    if [ -f "$GTK3_SETTINGS" ]; then
+        sed -i "s/gtk-theme-name=.*/gtk-theme-name=$GTK_THEME/" "$GTK3_SETTINGS"
+        sed -i "s/gtk-icon-theme-name=.*/gtk-icon-theme-name=$GTK_ICON/" "$GTK3_SETTINGS"
+    fi
+    
+    # Apply wallpaper
+    if [ -f "$WALLPAPER" ]; then
+        pcmanfm --set-wallpaper="$WALLPAPER" 2>/dev/null || true
+        feh --bg-scale "$WALLPAPER" 2>/dev/null || true
+    fi
+    
+    echo "Tema alterado para: $MODE"
+    echo "Reinicie as aplicações para aplicar completamente."
+}
+
+toggle() {
+    CURRENT=$(get_current_theme)
+    if [ "$CURRENT" = "dark" ]; then
+        set_theme "light"
+    else
+        set_theme "dark"
+    fi
+}
+
+case "$1" in
+    dark)
+        set_theme "dark"
+        ;;
+    light)
+        set_theme "light"
+        ;;
+    toggle)
+        toggle
+        ;;
+    get)
+        get_current_theme
+        ;;
+    *)
+        echo "Nexus Theme Switcher"
+        echo "Uso: nexus-theme {dark|light|toggle|get}"
+        ;;
+esac

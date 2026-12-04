@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="bloom1" cx="0.3" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#0067c0" stop-opacity="0.4"/>
+      <stop offset="40%" stop-color="#0067c0" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0067c0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom2" cx="0.7" cy="0.6" r="0.4">
+      <stop offset="0%" stop-color="#60cdff" stop-opacity="0.2"/>
+      <stop offset="40%" stop-color="#60cdff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#60cdff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="50%" stop-color="#121212"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#base)"/>
+  <rect width="1920" height="1080" fill="url(#bloom1)"/>
+  <rect width="1920" height="1080" fill="url(#bloom2)"/>
+  <text x="1880" y="1050" text-anchor="end" font-family="sans-serif" font-size="14" fill="#ffffff" opacity="0.2">Nexus Linux</text>
+</svg>

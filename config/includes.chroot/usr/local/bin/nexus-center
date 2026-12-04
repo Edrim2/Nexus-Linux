@@ -17,9 +17,73 @@ show_main_menu() {
         "Atualizações" "Verificar atualizações" \
         --width=400 --height=350 2>/dev/null)
     
+    show_wallpaper() {
+    CHOICE=$(zenity --list --title="Wallpaper" --text="Configurações de wallpaper" \
+        --column="Opção" --column="Descrição" \
+        "Escolher imagem" "Selecionar um arquivo de imagem" \
+        "Importar wallpaper" "Copiar imagem para pasta de wallpapers" \
+        "Restaurar padrão" "Voltar ao wallpaper do Nexus" \
+        "Ver atual" "Mostrar wallpaper atual" \
+        --width=400 --height=250 2>/dev/null)
+    
     case "$CHOICE" in
-        "Aparência") show_appearance ;;
-        "PIN") show_pin ;;
+        "Escolher imagem")
+            FILE=$(zenity --file-selection --title="Escolher Wallpaper" --file-filter="Imagens | *.svg *.png *.jpg *.jpeg *.webp" 2>/dev/null)
+            if [ -n "$FILE" ]; then
+                nexus-wallpaper set "$FILE"
+                zenity --info --title="Nexus Center" --text="Wallpaper alterado!" 2>/dev/null
+            fi
+            ;;
+        "Importar wallpaper")
+            FILE=$(zenity --file-selection --title="Importar Wallpaper" --file-filter="Imagens | *.svg *.png *.jpg *.jpeg *.webp" 2>/dev/null)
+            if [ -n "$FILE" ]; then
+                nexus-wallpaper import "$FILE"
+                zenity --info --title="Nexus Center" --text="Wallpaper importado e aplicado!" 2>/dev/null
+            fi
+            ;;
+        "Restaurar padrão")
+            nexus-wallpaper reset
+            zenity --info --title="Nexus Center" --text="Wallpaper padrão restaurado!" 2>/dev/null
+            ;;
+        "Ver atual")
+            CURRENT=$(nexus-wallpaper get)
+            zenity --info --title="Wallpaper Atual" --text="$CURRENT" 2>/dev/null
+            ;;
+    esac
+    show_main_menu
+}
+
+show_theme() {
+    CURRENT=$(nexus-theme get)
+    CHOICE=$(zenity --list --title="Tema" --text="Configurações de tema (atual: $CURRENT)" \
+        --column="Opção" --column="Descrição" \
+        "Modo claro" "Tema claro (Windows 11 Light)" \
+        "Modo escuro" "Tema escuro (Windows 11 Dark)" \
+        "Alternar" "Alternar entre claro e escuro" \
+        --width=350 --height=200 2>/dev/null)
+    
+    case "$CHOICE" in
+        "Modo claro")
+            nexus-theme light
+            zenity --info --title="Nexus Center" --text="Tema claro aplicado!" 2>/dev/null
+            ;;
+        "Modo escuro")
+            nexus-theme dark
+            zenity --info --title="Nexus Center" --text="Tema escuro aplicado!" 2>/dev/null
+            ;;
+        "Alternar")
+            nexus-theme toggle
+            zenity --info --title="Nexus Center" --text="Tema alternado!" 2>/dev/null
+            ;;
+    esac
+    show_main_menu
+}
+
+case "$CHOICE" in
+    "Aparência") show_appearance ;;
+    "Tema") show_theme ;;
+    "Wallpaper") show_wallpaper ;;
+    "PIN") show_pin ;;
         "Sistema") show_system ;;
         "Rede") show_network ;;
         "Som") show_audio ;;
@@ -31,6 +95,8 @@ show_main_menu() {
 show_appearance() {
     CHOICE=$(zenity --list --title="Aparência" --text="Configurações de aparência" \
         --column="Opção" --column="Descrição" \
+        "Tema" "Alternar claro/escuro e personalizar" \
+        "Wallpaper" "Escolher wallpaper personalizado" \
         "Tema GTK" "Alterar tema do sistema" \
         "Wallpaper" "Alterar papel de parede" \
         "Ícones" "Alterar tema de ícones" \
