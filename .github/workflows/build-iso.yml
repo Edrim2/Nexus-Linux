@@ -1,3 +1,4 @@
+
 name: Nexus Linux ISO Builder
 
 on:
@@ -6,6 +7,7 @@ on:
     paths:
       - 'config/**'
       - 'scripts/**'
+      - '.github/workflows/build-iso.yml'
   workflow_dispatch:
   release:
     types: [created]
@@ -30,6 +32,7 @@ jobs:
             -w /workspace \
             debian:trixie \
             bash -euc '
+              export DEBIAN_FRONTEND=noninteractive
               apt-get update
               mapfile -t packages < <(
                 grep -Ev "^[[:space:]]*(#|$)" \
@@ -47,6 +50,7 @@ jobs:
             -w /workspace \
             debian:trixie \
             bash -euc '
+              export DEBIAN_FRONTEND=noninteractive
               apt-get update
               apt-get install -y --no-install-recommends \
                 live-build \
@@ -60,29 +64,48 @@ jobs:
               DEBIAN_SUITE=trixie bash scripts/build.sh
             '
 
+      - name: Verify ISO and generate SHA256
+        run: |
+          set -euo pipefail
+          mapfile -t iso_files < <(
+            find . -maxdepth 1 -type f -name '*.iso' -size +0c
+          )
+
+          if [ "${#iso_files[@]}" -eq 0 ]; then
+            echo "::error::No valid ISO was generated."
+            exit 1
+          fi
+
+          for iso in "${iso_files[@]}"; do
+            sha256sum "$iso" > "$iso.sha256"
+            ls -lh "$iso" "$iso.sha256"
+          done
+
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
           name: Nexus-Linux-Lite-ISO
-          path: "*.iso"
+          path: |
+            *.iso
+            *.iso.sha256
           if-no-files-found: error
+          compression-level: 0
           retention-days: 30
 
       - name: Create GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: "*.iso"
+          files: |
+            *.iso
+            *.iso.sha256
           generate_release_notes: true
           body: |
             ## Nexus Linux Lite ISO
 
-            Download the ISO and create a bootable USB with Rufus (Windows) or dd (Linux).
+            Download the ISO and verify its SHA256 checksum.
 
             ### Minimum requirements
             - CPU: 1 GHz x86-64
             - RAM: 512 MB
             - Storage: 8 GB
-
-            ### SHA256
-            $(sha256sum *.iso)
