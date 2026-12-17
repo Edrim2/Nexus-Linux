@@ -77,11 +77,13 @@ jobs:
             exit 1
           fi
 
-          # Size budget. The image used to be 3.2 GB: Recommends added ~1.4 GB
+          # Size budget. The image used to be 3211 MB: Recommends added ~1.4 GB
           # of rootfs and the build hooks baked Discord plus a Flatpak runtime
-          # into the squashfs. Both are gone, so this should land near 1.5 GB.
-          # Raise it only together with an explanation of what grew and why.
-          MAX_MB=1800
+          # into the squashfs. Removing those measured 1888 MB in CI. Wine alone
+          # is 742 MB of rootfs (~24%), and it is kept deliberately for running
+          # .exe files; dropping it would land near 1450 MB. Raise the budget
+          # only together with an explanation of what grew and why.
+          MAX_MB=2000
           MAX_BYTES=$((MAX_MB * 1024 * 1024))
           biggest=0
           for iso in "${iso_files[@]}"; do
@@ -110,8 +112,10 @@ jobs:
         env:
           ISO_SIZE_MB: ${{ steps.iso_size.outputs.iso_size_mb }}
         run: |
+          # Keep in sync with MAX_MB in the step above.
+          budget_mb=2000
           if [ -n "$ISO_SIZE_MB" ]; then
-            echo "### ISO size: ${ISO_SIZE_MB} MB (budget 1800 MB)" >> "$GITHUB_STEP_SUMMARY"
+            echo "### ISO size: ${ISO_SIZE_MB} MB (budget ${budget_mb} MB)" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "### ISO size: not measured (build did not produce an ISO)" >> "$GITHUB_STEP_SUMMARY"
           fi
