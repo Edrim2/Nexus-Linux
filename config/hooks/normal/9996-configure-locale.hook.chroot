@@ -1,0 +1,14 @@
+#!/bin/bash
+# Nexus Linux - Post-install hook: generate locales
+set -e
+
+if [ -x /usr/local/bin/nexus-locale-setup ]; then
+    /usr/local/bin/nexus-locale-setup
+else
+    echo "nexus-locale-setup not found, skipping locale generation." >&2
+fi
+
+# Make scripts executable
+chmod +x /usr/local/bin/nexus-locale-setup
+
+echo "Nexus Linux: locales configured."

@@ -7,6 +7,15 @@ mkdir -p /etc/skel/.icewm
 cp /etc/X11/icewm/preferences /etc/skel/.icewm/preferences 2>/dev/null || true
 cp /etc/X11/icewm/menu /etc/skel/.icewm/menu 2>/dev/null || true
 
+# icewm-session only runs the startup script when it is executable.
+# Ship it both as the system default and in /etc/skel so the user
+# copy ($HOME/.icewm/startup) is always found.
+if [ -f /etc/X11/icewm/startup ]; then
+    chmod +x /etc/X11/icewm/startup
+    cp /etc/X11/icewm/startup /etc/skel/.icewm/startup
+    chmod +x /etc/skel/.icewm/startup
+fi
+
 # Set default wallpaper
 mkdir -p /etc/skel/Pictures
 cp /usr/share/backgrounds/nexus-wallpaper.svg /etc/skel/Pictures/ 2>/dev/null || true
@@ -15,15 +24,14 @@ cp /usr/share/backgrounds/nexus-wallpaper.svg /etc/skel/Pictures/ 2>/dev/null ||
 mkdir -p /etc/skel/.config/picom
 cp /etc/xdg/picom/picom.conf /etc/skel/.config/picom/picom.conf 2>/dev/null || true
 
-# IceWM autostart
-mkdir -p /etc/skel/.icewm
-cp /etc/X11/icewm/autostart /etc/skel/.icewm/autostart 2>/dev/null || true
-
 # Configure lightdm to use IceWM
+# NOTE: LightDM resolves the session as /usr/share/xsessions/<user-session>.desktop,
+# and the icewm package only ships icewm-session.desktop.
 mkdir -p /etc/lightdm
 cat > /etc/lightdm/lightdm.conf << 'LIGHTDM_EOF'
 [Seat:*]
-user-session=icewm
+user-session=icewm-session
+autologin-session=icewm-session
 greeter-session=lightdm-gtk-greeter
 LIGHTDM_EOF
 

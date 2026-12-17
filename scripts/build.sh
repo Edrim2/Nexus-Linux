@@ -55,6 +55,7 @@ lb config \
     --mirror-chroot "$DEBIAN_MIRROR" \
     --mirror-binary "$DEBIAN_MIRROR" \
     --security false \
+    --apt-recommends false \
     --linux-packages linux-image \
     --bootappend-live "boot=live components quiet splash loglevel=0 rd.udev.log_level=0 vt.global_cursor_default=0" \
     --debian-installer none \

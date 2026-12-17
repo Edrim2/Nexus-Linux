@@ -1,29 +1,46 @@
 # Calamares branding for Nexus Linux
+#
+# Key names here must match what libcalamares actually reads:
+#   - componentName must equal the directory name ("nexus")
+#   - style keys are capitalised (SidebarBackground, SidebarText, ...)
+#   - slideshow must point to an existing .qml file, otherwise
+#     Calamares exits at startup
+---
 componentName: nexus
 
 welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
 
-style:
-  sidebarBackground: "#0a1628"
-  sidebarText: "#ffffff"
-  sidebarTextSelect: "#0078d4"
-  sidebarTextHighlight: "#0078d4"
-
-images:
-  productLogo: "/usr/share/icons/nexus-logo.png"
-  productIcon: "/usr/share/icons/nexus-logo.png"
-  productWelcome: "/usr/share/backgrounds/nexus-wallpaper.svg"
-
-slideshow: "show.qml"
+sidebar: widget
+navigation: widget
 
 strings:
-  productName: "Nexus Linux"
-  shortProductName: "Nexus"
-  version: "0.1"
-  shortVersion: "0.1"
-  versionedName: "Nexus Linux 0.1"
-  bootloaderEntryName: "Nexus Linux"
-  productUrl: "https://github.com/Edrim2/Nexus-Linux"
-  supportUrl: "https://github.com/Edrim2/Nexus-Linux/issues"
-  knownIssuesUrl: "https://github.com/Edrim2/Nexus-Linux/issues"
-  releaseNotesUrl: "https://github.com/Edrim2/Nexus-Linux/releases"
+    productName:          Nexus Linux
+    shortProductName:     Nexus
+    version:              0.1
+    shortVersion:         0.1
+    versionedName:        Nexus Linux 0.1
+    shortVersionedName:   Nexus Linux 0.1
+    bootloaderEntryName:  Nexus Linux
+    productUrl:           https://github.com/Edrim2/Nexus-Linux
+    supportUrl:           https://github.com/Edrim2/Nexus-Linux/issues
+    knownIssuesUrl:       https://github.com/Edrim2/Nexus-Linux/issues
+    releaseNotesUrl:      https://github.com/Edrim2/Nexus-Linux/releases
+    donateUrl:            https://github.com/Edrim2/Nexus-Linux
+
+style:
+    SidebarBackground:         "#0a1628"
+    SidebarText:               "#ffffff"
+    SidebarTextCurrent:        "#0078d4"
+    SidebarBackgroundCurrent:  "#0f2038"
+
+images:
+    productLogo:     "/usr/share/icons/nexus-logo.png"
+    productIcon:     "/usr/share/icons/nexus-logo.png"
+    productWelcome:  "/usr/share/backgrounds/nexus-wallpaper.svg"
+
+slideshow: "show.qml"
+slideshowAPI: 2

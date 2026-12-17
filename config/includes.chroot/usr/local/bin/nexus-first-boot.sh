@@ -18,7 +18,7 @@ fi
 mkdir -p "$HOME/.config/gtk-3.0"
 cat > "$HOME/.config/gtk-3.0/settings.ini" << 'EOF'
 [Settings]
-gtk-theme-name=Materia
+gtk-theme-name=Nexus
 gtk-icon-theme-name=Papirus
 gtk-font-name=Sans 10
 gtk-cursor-theme-name=Adwaita

@@ -53,7 +53,7 @@ Nexus Linux boots into a live session first. You can:
 
 ## Install to Hard Drive
 
-1. Double-click **"Install Nexus Linux"** on the desktop
+1. Open the Start menu and click **"Instalar Nexus Linux"**
 2. Follow the Calamares installer:
    - Select language
    - Select keyboard layout

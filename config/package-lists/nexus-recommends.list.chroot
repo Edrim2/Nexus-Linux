@@ -1,0 +1,66 @@
+# Nexus Linux - packages kept when --apt-recommends false is used.
+#
+# build.sh disables apt Recommends to shrink the ISO (about 1.4 GB of the
+# rootfs came from recommends alone). Everything below is a recommend that
+# is functionally required, so it is named explicitly instead.
+# Verify the impact of any change with: python3 /tmp/resolve.py
+
+# Wi-Fi and networking - network-manager recommends all of these.
+# Without wpasupplicant + wireless-regdb the Wi-Fi icon appears but
+# never finds a network.
+wpasupplicant
+wireless-regdb
+network-manager-l10n
+dnsmasq-base
+ppp
+iproute2
+
+# Removable media - udisks2 recommends these, and pcmanfm relies on
+# udisks2 to mount USB sticks and partitions.
+dosfstools
+e2fsprogs
+ntfs-3g
+exfatprogs
+eject
+gvfs-fuse
+
+# Audio - pulseaudio recommends rtkit and dbus-user-session.
+rtkit
+dbus-user-session
+
+# Session plumbing - systemd-sysv recommends libnss-systemd.
+libnss-systemd
+
+# Keyring and Flatpak portals (flatpak / gnome-keyring recommends).
+gnome-keyring-pkcs11
+libpam-gnome-keyring
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+
+# SVG rendering - the Nexus wallpaper and many app icons are SVG.
+librsvg2-common
+
+# Desktop theme and icons - pcmanfm / greeter recommends.
+lxde-icon-theme
+desktop-base
+gnome-themes-extra
+
+# Archive tools used by xarchiver.
+unzip
+xz-utils
+
+# Session utilities pulled in by xdg-utils, live-boot and the greeter.
+x11-utils
+uuid-runtime
+syslinux-common
+user-setup
+yelp
+xserver-xorg-legacy
+mesa-va-drivers
+
+# Dictionaries for the language tasks (task-portuguese / task-spanish
+# ship only the metapackage; the wordlists arrive via recommends).
+iportuguese
+wportuguese
+ispanish
+wspanish

@@ -1,4 +1,5 @@
 # Nexus Linux - IceWM menu (Windows-like Start Menu)
+prog "Nexus Center" /usr/share/icons/nexus-logo.png nexus-center
 prog "Firefox" /usr/share/icons/hicolor/48x48/apps/firefox.png firefox
 prog "Gerenciador de Arquivos" /usr/share/icons/Papirus/48x48/apps/file-manager.png pcmanfm
 prog "Terminal" /usr/share/icons/Papirus/48x48/apps/terminal.png lxterminal
@@ -11,6 +12,7 @@ prog "Gerenciador de Pacotes" /usr/share/icons/Papirus/48x48/apps/system-softwar
 menu "Sistema" folder {
     prog "Configurações" /usr/share/icons/Papirus/48x48/apps/preferences-system.png lxrandr
     prog "Monitor de Sistema" /usr/share/icons/Papirus/48x48/apps/utilities-system-monitor.png htop
+    prog "Atualizar Nexus Linux" /usr/share/icons/nexus-logo.png pkexec /usr/local/bin/nexus-update
     prog "Gerenciador de Arquivos" /usr/share/icons/Papirus/48x48/apps/file-manager.png pcmanfm
     prog "Terminal" /usr/share/icons/Papirus/48x48/apps/terminal.png lxterminal
 }
@@ -35,6 +37,10 @@ menu "Gráficos" folder {
 menu "Som e Vídeo" folder {
     prog "Controle de Volume" /usr/share/icons/Papirus/48x48/apps/multimedia-volume-control.png pavucontrol
 }
+
+separator
+
+prog "Instalar Nexus Linux" /usr/share/icons/nexus-logo.png calamares
 
 separator
 

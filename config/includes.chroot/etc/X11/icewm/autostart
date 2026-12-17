@@ -1,6 +1,0 @@
-# Nexus Linux - IceWM autostart
-# Start picom compositor for shadows
-picom --config /etc/xdg/picom/picom.conf &
-
-# Apply saved wallpaper
-nexus-wallpaper apply &

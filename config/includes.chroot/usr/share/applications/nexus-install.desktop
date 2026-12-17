@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Instalar Nexus Linux
+Name[pt_BR]=Instalar o Nexus Linux
+Name[es]=Instalar Nexus Linux
+Comment=Instalar o Nexus Linux no disco rígido
+Comment[pt_BR]=Instala o Nexus Linux no disco rígido
+Comment[es]=Instala Nexus Linux en el disco duro
+Exec=calamares
+Icon=nexus-logo
+Type=Application
+Categories=System;
+Terminal=false
+StartupNotify=true

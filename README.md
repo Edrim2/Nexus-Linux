@@ -4,7 +4,7 @@
 
 Nexus Linux is an open-source Linux distribution based on Debian. Its goal is to make everyday computing practical on both older and modern computers through a lightweight system, sensible defaults, and a clean desktop experience inspired by Windows.
 
-> The project is under active development. No installable ISO is available yet.
+> The project is under active development. ISOs are built by CI on every push, but the installer has not yet been validated on real hardware.
 
 ## Project Principles
 
@@ -31,7 +31,7 @@ The initial development target is **Nexus Lite**.
 - 64-bit x86 (amd64) initially
 - IceWM desktop (Windows-like theme)
 - Firefox ESR as the planned default browser
-- Calamares installer (planned)
+- Calamares installer
 
 ## Features
 
@@ -71,28 +71,36 @@ Nexus-Linux/
 
 ## Development Status
 
-Nexus Linux is currently in its foundation stage. We are preparing the repository structure, package selection, build configuration, and automated validation before producing the first ISO.
+Nexus Linux is currently in its foundation stage. The build pipeline and
+automated validation are in place; the remaining work is testing the ISO and
+the installer on real machines.
 
 ### Completed
 - [x] Repository structure
 - [x] Package list (Nexus Lite)
 - [x] Build script (live-build)
 - [x] Validation script (check.sh)
-- [x] CI/CD (GitHub Actions)
+- [x] CI/CD (GitHub Actions, with an ISO size budget)
 - [x] IceWM Windows-like theme
 - [x] Wallpaper and branding
-- [x] Calamares installer config
+- [x] Calamares installer config (based on calamares-settings-debian)
 - [x] Desktop post-install hook
+- [x] ISO size reduction (apt Recommends disabled at build time, no
+      build-time Flatpak downloads)
 
 ### In Progress
 - [ ] First ISO build
 - [ ] VM testing
 - [ ] Hardware testing
+- [ ] Calamares installer testing
+
+### Known Issues
+- `scripts/test-qemu.sh` has not been run against a CI-built ISO yet.
+- Wi-Fi in a VM depends on passing a USB Wi-Fi adapter through; wired
+  networking is the reliable path for automated tests.
 
 ### Planned
 - [ ] Custom logo and icon set
-- [ ] Plymouth boot splash
-- [ ] Calamares installer testing
 - [ ] Package repository (apt)
 - [ ] Automatic updates
 - [ ] Documentation and wiki

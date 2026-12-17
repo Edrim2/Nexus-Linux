@@ -7,7 +7,11 @@ systemctl mask bluetooth.service 2>/dev/null || true
 systemctl mask cups.service 2>/dev/null || true
 systemctl mask cups-browsed.service 2>/dev/null || true
 systemctl mask ModemManager.service 2>/dev/null || true
-systemctl mask wpa_supplicant.service 2>/dev/null || true
+
+# DO NOT mask wpa_supplicant.service: NetworkManager does not spawn the
+# supplicant itself, it D-Bus-activates fi.w1.wpa_supplicant1 on demand.
+# A masked unit makes that activation fail ("Failed to D-Bus activate
+# wpa_supplicant service") and Wi-Fi stops finding any network.
 
 # Enable essential services
 systemctl enable NetworkManager.service 2>/dev/null || true

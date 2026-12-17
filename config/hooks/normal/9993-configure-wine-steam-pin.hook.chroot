@@ -1,5 +1,9 @@
 #!/bin/bash
-# Nexus Linux - Post-install hook: configure Wine, Steam, PIN
+# Nexus Linux - Post-install hook: configure Wine and PIN
+#
+# Nothing is downloaded here on purpose: hooks run inside the build
+# chroot, so fetching from the network makes the image non-reproducible
+# and bloats the ISO (a Flatpak runtime alone is several hundred MB).
 set -e
 
 # Configure Wine for .exe association
@@ -15,23 +19,6 @@ Icon=wine
 NoDisplay=true
 EOF
     update-desktop-database /usr/share/applications 2>/dev/null || true
-    
-    # Download winetricks
-    if [ ! -f /usr/local/bin/winetricks ]; then
-        wget -qO /usr/local/bin/winetricks https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks 2>/dev/null || true
-        chmod +x /usr/local/bin/winetricks 2>/dev/null || true
-    fi
-fi
-
-# Install Steam (if available in repos)
-if apt-cache show steam >/dev/null 2>&1; then
-    apt-get install -y steam 2>/dev/null || true
-fi
-
-# Install Discord via Flatpak
-if command -v flatpak >/dev/null 2>&1; then
-    flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo 2>/dev/null || true
-    flatpak install -y flathub com.discordapp.Discord 2>/dev/null || true
 fi
 
 # Make scripts executable
@@ -39,4 +26,4 @@ chmod +x /usr/local/bin/nexus-pin
 chmod +x /usr/local/bin/nexus-pin-verify
 chmod +x /usr/local/bin/nexus-first-boot.sh
 
-echo "Nexus Linux: Wine, Steam, and PIN configured."
+echo "Nexus Linux: Wine and PIN configured."

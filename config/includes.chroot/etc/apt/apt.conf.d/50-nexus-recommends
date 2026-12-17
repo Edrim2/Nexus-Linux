@@ -1,0 +1,19 @@
+# Nexus Linux - apt policy
+#
+# scripts/build.sh passes --apt-recommends false to `lb config`. live-build
+# turns that into /etc/apt/apt.conf.d/00recommends and, unlike the other
+# temporary apt settings, does NOT delete it at the end of the build, so it
+# would otherwise ship in the ISO and silently change apt behaviour for the
+# end user (e.g. `apt install network-manager` would no longer pull
+# wpasupplicant).
+#
+# This file is copied by config/includes.chroot AFTER all build-time apt
+# operations, so:
+#   - the ISO build still skips Recommends (that is where the ~1.4 GB
+#     saving comes from), and
+#   - the installed system goes back to the normal Debian default.
+#
+# If you would rather keep Recommends off on the installed system too,
+# delete this file and keep only 00recommends.
+APT::Install-Recommends "true";
+Aptitude::Recommends-Important "true";

@@ -18,12 +18,19 @@ log() {
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$UPDATE_LOG"
 }
 
+# GUI dialogs only when zenity exists AND we have a display to draw on.
+# Under pkexec DISPLAY may be absent; without this guard every dialog
+# "fails" and the script wrongly reports the update as cancelled.
+have_gui() {
+    command -v zenity >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ]
+}
+
 log "=== Nexus Linux Update Started ==="
 
 # Check for internet
 if ! ping -c 1 -W 3 deb.debian.org >/dev/null 2>&1; then
     log "ERROR: No internet connection."
-    if command -v zenity >/dev/null 2>&1; then
+    if have_gui; then
         zenity --error --title="Nexus Update" --text="Sem conexão com a internet." 2>/dev/null
     fi
     exit 1
@@ -39,14 +46,14 @@ log "Packages to upgrade: $UPGRADABLE"
 
 if [ "$UPGRADABLE" -eq 0 ]; then
     log "System is up to date."
-    if command -v zenity >/dev/null 2>&1; then
+    if have_gui; then
         zenity --info --title="Nexus Update" --text="Sistema já está atualizado!" 2>/dev/null
     fi
     exit 0
 fi
 
 # Show what will be updated
-if command -v zenity >/dev/null 2>&1; then
+if have_gui; then
     if ! zenity --question --title="Nexus Update" \
         --text="$UPGRADABLE pacotes serão atualizados. Deseja continuar?" 2>/dev/null; then
         log "Update cancelled by user."
@@ -71,6 +78,6 @@ fi
 
 log "=== Nexus Linux Update Completed ==="
 
-if command -v zenity >/dev/null 2>&1; then
+if have_gui; then
     zenity --info --title="Nexus Update" --text="Sistema atualizado com sucesso!" 2>/dev/null
 fi

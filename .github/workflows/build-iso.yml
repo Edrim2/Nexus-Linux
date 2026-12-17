@@ -35,8 +35,8 @@ jobs:
               export DEBIAN_FRONTEND=noninteractive
               apt-get update
               mapfile -t packages < <(
-                grep -Ev "^[[:space:]]*(#|$)" \
-                  config/package-lists/nexus-lite.list.chroot
+                cat config/package-lists/*.list.chroot |
+                grep -Ev "^[[:space:]]*(#|$)"
               )
               apt-get install --simulate \
                 --no-install-recommends \
@@ -65,6 +65,7 @@ jobs:
             '
 
       - name: Verify ISO and generate SHA256
+        id: iso_size
         run: |
           set -euo pipefail
           mapfile -t iso_files < <(
@@ -76,10 +77,44 @@ jobs:
             exit 1
           fi
 
+          # Size budget. The image used to be 3.2 GB: Recommends added ~1.4 GB
+          # of rootfs and the build hooks baked Discord plus a Flatpak runtime
+          # into the squashfs. Both are gone, so this should land near 1.5 GB.
+          # Raise it only together with an explanation of what grew and why.
+          MAX_MB=1800
+          MAX_BYTES=$((MAX_MB * 1024 * 1024))
+          biggest=0
+          for iso in "${iso_files[@]}"; do
+            size=$(stat -c%s "$iso")
+            mb=$((size / 1024 / 1024))
+            printf '%s: %s MB (limit %s MB)\n' "$iso" "$mb" "$MAX_MB"
+            if [ "$mb" -gt "$biggest" ]; then
+              biggest="$mb"
+            fi
+          done
+          # Recorded before the check so the summary shows up even on failure.
+          echo "iso_size_mb=$biggest" >> "$GITHUB_OUTPUT"
+
+          if [ "$((biggest * 1024 * 1024))" -gt "$MAX_BYTES" ]; then
+            echo "::error::ISO is ${biggest} MB, over the ${MAX_MB} MB budget. Trim the image or raise the budget deliberately."
+            exit 1
+          fi
+
           for iso in "${iso_files[@]}"; do
             sha256sum "$iso" > "$iso.sha256"
             ls -lh "$iso" "$iso.sha256"
           done
+
+      - name: Record ISO size in job summary
+        if: always()
+        env:
+          ISO_SIZE_MB: ${{ steps.iso_size.outputs.iso_size_mb }}
+        run: |
+          if [ -n "$ISO_SIZE_MB" ]; then
+            echo "### ISO size: ${ISO_SIZE_MB} MB (budget 1800 MB)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### ISO size: not measured (build did not produce an ISO)" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4

@@ -2,186 +2,202 @@
 # Nexus Center - Configuration app for Nexus Linux
 # Uses zenity for GUI (lightweight)
 
-TITLE="Nexus Center"
-ICON="/usr/share/icons/nexus-logo.svg"
+set -u
 
-show_main_menu() {
+TITLE="Nexus Center"
+GTK3_SETTINGS="$HOME/.config/gtk-3.0/settings.ini"
+
+ensure_gtk_settings() {
+    mkdir -p "$HOME/.config/gtk-3.0"
+    if [ ! -f "$GTK3_SETTINGS" ]; then
+        cat > "$GTK3_SETTINGS" << 'EOF'
+[Settings]
+gtk-theme-name=Nexus
+gtk-icon-theme-name=Papirus
+gtk-font-name=Sans 10
+gtk-cursor-theme-name=Adwaita
+EOF
+    fi
+}
+
+set_gtk() {
+    local KEY="$1"
+    local VALUE="$2"
+    ensure_gtk_settings
+    if grep -q "^${KEY}=" "$GTK3_SETTINGS"; then
+        sed -i "s|^${KEY}=.*|${KEY}=${VALUE}|" "$GTK3_SETTINGS"
+    else
+        echo "${KEY}=${VALUE}" >> "$GTK3_SETTINGS"
+    fi
+}
+
+info() {
+    zenity --info --title="$TITLE" --text="$1" 2>/dev/null
+}
+
+ask_list() {
+    # ask_list "title" "text" "col1" "col2" option1 option2 ...
+    zenity --list --title="$1" --text="$2" \
+        --column="$3" --column="$4" \
+        "${@:5}" --width=400 --height=250 2>/dev/null
+}
+
+ask_pick() {
+    # ask_pick "title" "text" "option1" "option2" ... -> prints the chosen option
+    zenity --list --title="$1" --text="$2" --column="Opção" \
+        "${@:3}" --width=350 --height=200 2>/dev/null
+}
+
+show_wallpaper() {
+    local CHOICE
+    CHOICE=$(ask_list "Wallpaper" "Configurações de wallpaper" "Opção" "Descrição" \
+        "Escolher imagem" "Selecionar um arquivo de imagem" \
+        "Importar wallpaper" "Copiar imagem para a pasta de wallpapers" \
+        "Restaurar padrão" "Voltar ao wallpaper do Nexus" \
+        "Ver atual" "Mostrar o wallpaper atual") || return 0
+
+    case "$CHOICE" in
+        "Escolher imagem")
+            local FILE
+            FILE=$(zenity --file-selection --title="Escolher Wallpaper" \
+                --file-filter="Imagens | *.svg *.png *.jpg *.jpeg *.webp" 2>/dev/null) || return 0
+            [ -n "$FILE" ] || return 0
+            nexus-wallpaper set "$FILE" >/dev/null 2>&1 && info "Wallpaper alterado!"
+            ;;
+        "Importar wallpaper")
+            local FILE
+            FILE=$(zenity --file-selection --title="Importar Wallpaper" \
+                --file-filter="Imagens | *.svg *.png *.jpg *.jpeg *.webp" 2>/dev/null) || return 0
+            [ -n "$FILE" ] || return 0
+            nexus-wallpaper import "$FILE" >/dev/null 2>&1 && info "Wallpaper importado e aplicado!"
+            ;;
+        "Restaurar padrão")
+            nexus-wallpaper reset >/dev/null 2>&1 && info "Wallpaper padrão restaurado!"
+            ;;
+        "Ver atual")
+            info "Wallpaper atual: $(nexus-wallpaper get 2>/dev/null)"
+            ;;
+    esac
+}
+
+show_theme() {
+    local CURRENT CHOICE
+    CURRENT=$(nexus-theme get 2>/dev/null || echo "light")
+    CHOICE=$(ask_list "Tema" "Configurações de tema (atual: $CURRENT)" "Opção" "Descrição" \
+        "Modo claro" "Tema claro (Nexus Light)" \
+        "Modo escuro" "Tema escuro (Nexus Dark)" \
+        "Alternar" "Alternar entre claro e escuro") || return 0
+
+    case "$CHOICE" in
+        "Modo claro") nexus-theme light  >/dev/null 2>&1 && info "Tema claro aplicado!" ;;
+        "Modo escuro") nexus-theme dark   >/dev/null 2>&1 && info "Tema escuro aplicado!" ;;
+        "Alternar")   nexus-theme toggle  >/dev/null 2>&1 && info "Tema alternado!" ;;
+    esac
+}
+
+show_appearance() {
+    local CHOICE
+    CHOICE=$(ask_list "Aparência" "Configurações de aparência" "Opção" "Descrição" \
+        "Tema" "Alternar entre claro e escuro" \
+        "Wallpaper" "Escolher ou restaurar o wallpaper" \
+        "Tema GTK" "Alterar o tema das aplicações" \
+        "Ícones" "Alterar o tema de ícones") || return 0
+
+    case "$CHOICE" in
+        "Tema")
+            show_theme
+            ;;
+        "Wallpaper")
+            show_wallpaper
+            ;;
+        "Tema GTK")
+            local THEME
+            THEME=$(ask_pick "Tema GTK" "Escolha um tema:" "Nexus" "Adwaita") || return 0
+            [ -n "$THEME" ] || return 0
+            set_gtk "gtk-theme-name" "$THEME"
+            info "Tema alterado para $THEME. Reinicie as aplicações para aplicar."
+            ;;
+        "Ícones")
+            local ICONS
+            ICONS=$(ask_pick "Ícones" "Escolha o tema de ícones:" "Papirus" "Papirus-Dark" "Adwaita") || return 0
+            [ -n "$ICONS" ] || return 0
+            set_gtk "gtk-icon-theme-name" "$ICONS"
+            info "Ícones alterados para $ICONS."
+            ;;
+    esac
+}
+
+show_pin() {
+    local CHOICE
+    CHOICE=$(ask_list "PIN" "Configurações de PIN" "Opção" "Descrição" \
+        "Configurar PIN" "Definir um novo PIN de 4-6 dígitos" \
+        "Verificar PIN" "Verificar se o PIN está configurado" \
+        "Remover PIN" "Remover o PIN e usar a senha") || return 0
+
+    case "$CHOICE" in
+        "Configurar PIN") nexus-pin setup    ;;
+        "Verificar PIN")  nexus-pin check    ;;
+        "Remover PIN")    nexus-pin remove   ;;
+    esac
+}
+
+show_system() {
+    local INFO
+    INFO=$(cat << EOF
+Nexus Linux 0.1
+Base: Debian Trixie
+Desktop: IceWM (estilo Windows 11)
+Kernel: $(uname -r)
+CPU: $(nproc) núcleo(s)
+RAM: $(free -h | awk '/^Mem:/ {print $2}')
+Disco: $(df -h / | awk 'NR==2 {print $2}')
+EOF
+    )
+    zenity --info --title="Informações do Sistema" --text="$INFO" --width=300 2>/dev/null
+}
+
+show_network() {
+    nm-connection-editor 2>/dev/null || info "NetworkManager não disponível"
+}
+
+show_audio() {
+    pavucontrol 2>/dev/null || info "PulseAudio não disponível"
+}
+
+show_display() {
+    lxrandr 2>/dev/null || arandr 2>/dev/null || info "Configuração de display não disponível"
+}
+
+show_updates() {
+    if zenity --question --title="Atualizações" \
+        --text="Deseja verificar e aplicar atualizações do sistema?" 2>/dev/null; then
+        pkexec /usr/local/bin/nexus-update
+    fi
+}
+
+# ---------------------------------------------------------------
+# Main menu - single loop, no recursion
+# ---------------------------------------------------------------
+while true; do
     CHOICE=$(zenity --list --title="$TITLE" --text="Configurações do Nexus Linux" \
         --column="Categoria" --column="Descrição" \
-        "Aparência" "Tema, wallpaper, ícones" \
+        "Aparência" "Tema, wallpaper e ícones" \
         "PIN" "Configurar PIN de desbloqueio" \
         "Sistema" "Informações do sistema" \
         "Rede" "Configurações de rede" \
         "Som" "Volume e dispositivos de áudio" \
         "Display" "Resolução e monitores" \
         "Atualizações" "Verificar atualizações" \
-        --width=400 --height=350 2>/dev/null)
-    
-    show_wallpaper() {
-    CHOICE=$(zenity --list --title="Wallpaper" --text="Configurações de wallpaper" \
-        --column="Opção" --column="Descrição" \
-        "Escolher imagem" "Selecionar um arquivo de imagem" \
-        "Importar wallpaper" "Copiar imagem para pasta de wallpapers" \
-        "Restaurar padrão" "Voltar ao wallpaper do Nexus" \
-        "Ver atual" "Mostrar wallpaper atual" \
-        --width=400 --height=250 2>/dev/null)
-    
-    case "$CHOICE" in
-        "Escolher imagem")
-            FILE=$(zenity --file-selection --title="Escolher Wallpaper" --file-filter="Imagens | *.svg *.png *.jpg *.jpeg *.webp" 2>/dev/null)
-            if [ -n "$FILE" ]; then
-                nexus-wallpaper set "$FILE"
-                zenity --info --title="Nexus Center" --text="Wallpaper alterado!" 2>/dev/null
-            fi
-            ;;
-        "Importar wallpaper")
-            FILE=$(zenity --file-selection --title="Importar Wallpaper" --file-filter="Imagens | *.svg *.png *.jpg *.jpeg *.webp" 2>/dev/null)
-            if [ -n "$FILE" ]; then
-                nexus-wallpaper import "$FILE"
-                zenity --info --title="Nexus Center" --text="Wallpaper importado e aplicado!" 2>/dev/null
-            fi
-            ;;
-        "Restaurar padrão")
-            nexus-wallpaper reset
-            zenity --info --title="Nexus Center" --text="Wallpaper padrão restaurado!" 2>/dev/null
-            ;;
-        "Ver atual")
-            CURRENT=$(nexus-wallpaper get)
-            zenity --info --title="Wallpaper Atual" --text="$CURRENT" 2>/dev/null
-            ;;
-    esac
-    show_main_menu
-}
+        --width=400 --height=350 2>/dev/null) || exit 0
 
-show_theme() {
-    CURRENT=$(nexus-theme get)
-    CHOICE=$(zenity --list --title="Tema" --text="Configurações de tema (atual: $CURRENT)" \
-        --column="Opção" --column="Descrição" \
-        "Modo claro" "Tema claro (Windows 11 Light)" \
-        "Modo escuro" "Tema escuro (Windows 11 Dark)" \
-        "Alternar" "Alternar entre claro e escuro" \
-        --width=350 --height=200 2>/dev/null)
-    
     case "$CHOICE" in
-        "Modo claro")
-            nexus-theme light
-            zenity --info --title="Nexus Center" --text="Tema claro aplicado!" 2>/dev/null
-            ;;
-        "Modo escuro")
-            nexus-theme dark
-            zenity --info --title="Nexus Center" --text="Tema escuro aplicado!" 2>/dev/null
-            ;;
-        "Alternar")
-            nexus-theme toggle
-            zenity --info --title="Nexus Center" --text="Tema alternado!" 2>/dev/null
-            ;;
-    esac
-    show_main_menu
-}
-
-case "$CHOICE" in
-    "Aparência") show_appearance ;;
-    "Tema") show_theme ;;
-    "Wallpaper") show_wallpaper ;;
-    "PIN") show_pin ;;
-        "Sistema") show_system ;;
-        "Rede") show_network ;;
-        "Som") show_audio ;;
-        "Display") show_display ;;
+        "Aparência")   show_appearance ;;
+        "PIN")         show_pin ;;
+        "Sistema")     show_system ;;
+        "Rede")        show_network ;;
+        "Som")         show_audio ;;
+        "Display")     show_display ;;
         "Atualizações") show_updates ;;
+        "")            exit 0 ;;
     esac
-}
-
-show_appearance() {
-    CHOICE=$(zenity --list --title="Aparência" --text="Configurações de aparência" \
-        --column="Opção" --column="Descrição" \
-        "Tema" "Alternar claro/escuro e personalizar" \
-        "Wallpaper" "Escolher wallpaper personalizado" \
-        "Tema GTK" "Alterar tema do sistema" \
-        "Wallpaper" "Alterar papel de parede" \
-        "Ícones" "Alterar tema de ícones" \
-        "Cursor" "Alterar cursor do mouse" \
-        --width=350 --height=250 2>/dev/null)
-    
-    case "$CHOICE" in
-        "Tema GTK")
-            THEME=$(zenity --list --title="Tema GTK" --text="Escolha um tema:" \
-                --column="Tema" "Nexus" "Materia" "Adwaita" 2>/dev/null)
-            if [ -n "$THEME" ]; then
-                sed -i "s/gtk-theme-name=.*/gtk-theme-name=$THEME/" ~/.config/gtk-3.0/settings.ini
-                zenity --info --title="Nexus Center" --text="Tema alterado para $THEME. Reinicie as aplicações para aplicar." 2>/dev/null
-            fi
-            ;;
-        "Wallpaper")
-            FILE=$(zenity --file-selection --title="Escolher Wallpaper" --file-filter="*.svg *.png *.jpg" 2>/dev/null)
-            if [ -n "$FILE" ]; then
-                pcmanfm --set-wallpaper="$FILE" 2>/dev/null
-                zenity --info --title="Nexus Center" --text="Wallpaper alterado!" 2>/dev/null
-            fi
-            ;;
-    esac
-    show_main_menu
-}
-
-show_pin() {
-    CHOICE=$(zenity --list --title="PIN" --text="Configurações de PIN" \
-        --column="Opção" --column="Descrição" \
-        "Configurar PIN" "Definir um novo PIN de 4-6 dígitos" \
-        "Verificar PIN" "Verificar se PIN está configurado" \
-        "Remover PIN" "Remover PIN e usar senha" \
-        --width=350 --height=200 2>/dev/null)
-    
-    case "$CHOICE" in
-        "Configurar PIN")
-            nexus-pin setup
-            ;;
-        "Verificar PIN")
-            nexus-pin check
-            ;;
-        "Remover PIN")
-            nexus-pin remove
-            ;;
-    esac
-    show_main_menu
-}
-
-show_system() {
-    INFO=$(cat << EOF
-Nexus Linux 0.1
-Base: Debian Trixie
-Desktop: IceWM (Windows 11 style)
-Kernel: $(uname -r)
-CPU: $(nproc) core(s)
-RAM: $(free -h | awk '/^Mem:/ {print $2}')
-Disco: $(df -h / | awk 'NR==2 {print $2}')
-EOF
-    )
-    zenity --info --title="Informações do Sistema" --text="$INFO" --width=300 2>/dev/null
-    show_main_menu
-}
-
-show_network() {
-    nm-connection-editor 2>/dev/null || zenity --info --text="NetworkManager não disponível" 2>/dev/null
-    show_main_menu
-}
-
-show_audio() {
-    pavucontrol 2>/dev/null || zenity --info --text="PulseAudio não disponível" 2>/dev/null
-    show_main_menu
-}
-
-show_display() {
-    lxrandr 2>/dev/null || arandr 2>/dev/null || zenity --info --text="Configuração de display não disponível" 2>/dev/null
-    show_main_menu
-}
-
-show_updates() {
-    if zenity --question --title="Atualizações" --text="Verificar atualizações do sistema?" 2>/dev/null; then
-        (sudo apt update && sudo apt upgrade -y) 2>&1 | zenity --progress --title="Atualizando" --text="Verificando atualizações..." --pulsate --auto-close 2>/dev/null
-        zenity --info --title="Nexus Center" --text="Atualização concluída!" 2>/dev/null
-    fi
-    show_main_menu
-}
-
-# Start
-show_main_menu
+done

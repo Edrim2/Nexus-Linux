@@ -1,0 +1,25 @@
+#!/bin/sh
+# Nexus Linux - IceWM session startup script
+#
+# icewm-session(5) runs this file at every login, but ONLY if it is
+# executable. Note that IceWM has no XDG autostart support: entries in
+# ~/.config/autostart are ignored, so everything that must happen at
+# session start belongs here.
+
+# Compositor (shadows / rounded corners)
+if command -v picom >/dev/null 2>&1; then
+    picom --config /etc/xdg/picom/picom.conf &
+fi
+
+# Apply the saved wallpaper
+if command -v nexus-wallpaper >/dev/null 2>&1; then
+    nexus-wallpaper apply &
+fi
+
+# First boot setup (creates XDG folders, shows the welcome dialog).
+# The script exits immediately if it has already run for this user.
+if [ -x /usr/local/bin/nexus-first-boot.sh ]; then
+    /usr/local/bin/nexus-first-boot.sh &
+fi
+
+exit 0
